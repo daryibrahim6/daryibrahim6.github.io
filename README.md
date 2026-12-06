@@ -48,7 +48,10 @@ diceritakan lewat masalah, peran, proses, pelajaran, dan angka.
 2. Settings, Pages, Build and deployment, Source: **GitHub Actions**.
 3. Push: `git remote add origin https://github.com/daryibrahim6/daryibrahim6.github.io.git` lalu
    `git push -u origin site`. Workflow `deploy.yml` jalan sendiri; hasilnya di tab Actions dan alamat di atas.
-4. Bila deploy ditolak karena aturan environment: Settings, Environments, `github-pages`, izinkan branch `site`.
+4. Bila deploy ditolak dengan pesan `Branch "site" is not allowed to deploy to github-pages due to environment
+   protection rules`: Settings, Environments, `github-pages`, Deployment branches and tags, tambah aturan branch
+   `site`, lalu jalankan ulang. Ini terjadi bila Source diset saat repo masih kosong: GitHub membuat environment dengan
+   izin hanya untuk branch default sementara (`main`), sebelum `site` di-push (terjadi pada terbit pertama 7 Des 2026).
 
 Commit memakai email portfolio (`git config user.email` di repo ini), bukan email pribadi.
 
