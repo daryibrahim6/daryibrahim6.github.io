@@ -41,6 +41,17 @@ Keputusan teknis singkat:
 Tidak memuat data internal, data klien, kode sumber kantor, kredensial, atau foto layar sistem kantor. Proyek kantor
 diceritakan lewat masalah, peran, proses, pelajaran, dan angka.
 
+## Menerbitkan pertama kali
+
+1. Di GitHub (akun `daryibrahim6`) buat repo publik bernama persis `daryibrahim6.github.io`, **kosong** (tanpa
+   README, .gitignore, atau lisensi), supaya branch pertama yang di-push (`site`) menjadi branch default.
+2. Settings, Pages, Build and deployment, Source: **GitHub Actions**.
+3. Push: `git remote add origin https://github.com/daryibrahim6/daryibrahim6.github.io.git` lalu
+   `git push -u origin site`. Workflow `deploy.yml` jalan sendiri; hasilnya di tab Actions dan alamat di atas.
+4. Bila deploy ditolak karena aturan environment: Settings, Environments, `github-pages`, izinkan branch `site`.
+
+Commit memakai email portfolio (`git config user.email` di repo ini), bukan email pribadi.
+
 ## Sebelum diposting
 
 1. Foto diri: taruh `public/foto-diri.webp` (potret 4:5, sekitar 512x640, latar polos) lalu isi `foto` di
