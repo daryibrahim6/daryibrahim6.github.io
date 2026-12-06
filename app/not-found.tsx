@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+// Judul tab sendiri supaya halaman 404 tidak terbaca sebagai beranda (Next 16: not-found akar boleh mengekspor metadata).
+export const metadata: Metadata = {
+  title: "Halaman tidak ditemukan | Dary Ibrahim Akram",
+};
 
 export default function TidakDitemukan() {
   return (
