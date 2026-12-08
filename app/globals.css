@@ -108,3 +108,94 @@ body {
     animation: none;
   }
 }
+
+/* ---------- Jalur perjalanan dan micro-interactions (desain ulang 8 Des 2026, pilihan Dary) ----------
+   Keadaan bawaan adalah keadaan AKHIR: jalur penuh, titik bab menyala, batang commit utuh, bilah progres disembunyikan.
+   Animasi hanya ditambahkan bila browser mendukung scroll-driven animation DAN pengguna tidak memilih gerak dikurangi,
+   jadi tidak ada isi yang tersembunyi di browser lama. Hanya transform dan warna yang dianimasikan (tanpa opacity,
+   lihat catatan .muncul di atas soal kontras). */
+
+.kartu-bab,
+.angkat {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.kartu-bab:hover,
+.kartu-bab:focus-within,
+.angkat:hover {
+  transform: translateY(-3px);
+  border-color: var(--aksen);
+  box-shadow: 0 12px 28px -14px rgb(0 0 0 / 0.25);
+}
+
+.titik-bab {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--aksen) 20%, transparent);
+}
+
+.baca-progres {
+  display: none;
+}
+
+@keyframes isi-jalur {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes nyala {
+  from {
+    background-color: var(--garis);
+    color: var(--redup);
+    transform: scale(0.75);
+    box-shadow: none;
+  }
+}
+
+@keyframes tumbuh {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Garis terisi sampai tengah layar: mulai saat awal jalur melewati tengah layar, penuh saat ujungnya lewat. */
+    .jalur-isi {
+      transform-origin: top;
+      animation: isi-jalur linear both;
+      animation-timeline: view();
+      animation-range: cover 50vh cover calc(100% - 50vh);
+    }
+
+    .titik-bab {
+      animation: nyala linear both;
+      animation-timeline: view();
+      animation-range: cover 40% cover 50%;
+    }
+
+    .batang-commit {
+      transform-origin: left;
+      animation: tumbuh linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 40%;
+    }
+
+    .baca-progres {
+      display: block;
+      transform-origin: left;
+      animation: tumbuh linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kartu-bab:hover,
+  .kartu-bab:focus-within,
+  .angkat:hover {
+    transform: none;
+  }
+}

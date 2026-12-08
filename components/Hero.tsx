@@ -31,7 +31,7 @@ export function Hero() {
 
         <dl className="mt-8 grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-4">
           {angka.map((a) => (
-            <div key={a.label} className="border-garis bg-kartu rounded-xl border px-3 py-3">
+            <div key={a.label} className="angkat border-garis bg-kartu rounded-xl border px-3 py-3">
               <dt className="text-redup text-xs">{a.label}</dt>
               <dd className="mt-1 font-mono text-xl font-bold">{a.nilai}</dd>
             </div>
@@ -41,13 +41,19 @@ export function Hero() {
         <div className="mt-8 flex flex-wrap gap-3">
           <a
             href="#perjalanan"
-            className="bg-teks text-latar rounded-lg px-4 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90"
+            className="group bg-teks text-latar inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition hover:opacity-90 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
           >
-            Baca log perjalanan
+            Ikuti 6 bab perjalanan
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform group-hover:translate-y-0.5 motion-reduce:transition-none"
+            >
+              ↓
+            </span>
           </a>
           <a
             href="#kontak"
-            className="border-garis hover:border-aksen rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors"
+            className="border-garis hover:border-aksen rounded-lg border px-4 py-2.5 text-sm font-semibold transition hover:text-aksen active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
           >
             Hubungi saya
           </a>

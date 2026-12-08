@@ -84,7 +84,7 @@ export function Proyek() {
       <dl className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3">
         {proyek.hasil.map((h) => (
           // dt wajib sebelum dd dalam HTML; flex-col-reverse menaruh angka di atas secara visual.
-          <div key={h.label} className="border-garis bg-kartu flex flex-col-reverse rounded-xl border px-4 py-4">
+          <div key={h.label} className="angkat border-garis bg-kartu flex flex-col-reverse rounded-xl border px-4 py-4">
             <dt className="text-redup mt-1 text-sm">{h.label}</dt>
             <dd className="font-mono text-2xl font-bold">{h.angka}</dd>
           </div>

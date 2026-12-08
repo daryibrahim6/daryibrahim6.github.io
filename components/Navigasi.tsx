@@ -28,6 +28,8 @@ export function Navigasi() {
           <TemaToggle />
         </div>
       </nav>
+      {/* Bilah progres baca: hanya tampil bila browser mendukung scroll-driven animation (globals.css). */}
+      <span aria-hidden="true" className="baca-progres bg-aksen absolute bottom-0 left-0 h-0.5 w-full" />
     </header>
   );
 }

@@ -19,12 +19,13 @@ npm run build    # hasil statis di folder out/
 |---|---|
 | `data/profil.ts` | Nama, kalimat satu baris, foto, kontak, dan bagian Tentang saya. Semua teks pribadi di sini. |
 | `data/perjalanan.ts` | 24 minggu magang: ringkasan, jumlah commit asli per minggu, rilis, dan pelajaran dari kegagalan. |
+| `data/bab.ts` | 6 bab perjalanan (satu bab satu bulan): tantangan, keputusan, hasil, diringkas dari minggu-minggu di `perjalanan.ts`; commit dan rilis dihitung dari data itu. |
 | `data/proyek.ts` | Proyek KonsulExpert: masalah, peran, stack, proses kerja, dan hasil dalam angka. |
 | `data/skill.ts` | Skill sebelum (portfolio Februari 2026) lawan sesudah magang, dalam format diff. |
 | `app/layout.tsx` | Kerangka HTML, huruf (next/font), metadata, dan skrip tema yang jalan sebelum halaman tampil. |
 | `app/page.tsx` | Satu halaman yang menyusun semua bagian sesuai urutan brief mentor. |
 | `app/globals.css` | Warna terang dan gelap sebagai variabel CSS, dipakai Tailwind lewat `@theme inline`. |
-| `components/*.tsx` | Satu komponen per bagian. Hanya `TemaToggle` dan `Terminal` yang berjalan di browser (`"use client"`). |
+| `components/*.tsx` | Satu komponen per bagian. Hanya `TemaToggle`, `Terminal`, dan `AngkaNaik` (angka commit menghitung naik) yang berjalan di browser (`"use client"`). |
 | `.github/workflows/deploy.yml` | Build otomatis dan terbit ke GitHub Pages setiap push ke branch `site`. |
 
 Keputusan teknis singkat:
@@ -34,6 +35,10 @@ Keputusan teknis singkat:
 - **Aksesibilitas**: tautan "Lewati ke isi utama", fokus keyboard terlihat, `<details>` untuk pelajaran (bisa dibuka
   dengan keyboard tanpa JavaScript), simbol `+` dan `-` di diff dibacakan sebagai "Sesudah" dan "Sebelum" untuk pembaca
   layar, animasi berhenti bila pengguna memilih gerak dikurangi.
+- **Jalur perjalanan dan micro-interactions** (desain ulang 8 Des 2026): garis jalur terisi saat digulir, titik bab
+  menyala di tengah layar, batang commit tumbuh, bilah progres baca, kartu terangkat saat disentuh. Semuanya CSS
+  scroll-driven animation (`animation-timeline`) yang hanya ditambahkan bila browser mendukung dan pengguna tidak
+  memilih gerak dikurangi; keadaan bawaannya sudah keadaan akhir, jadi tidak ada isi yang tersembunyi.
 - **Easter egg**: terminal di kaki halaman; ketik `help`.
 
 ## Aturan isi (dari brief mentor)
@@ -57,7 +62,6 @@ Commit memakai email portfolio (`git config user.email` di repo ini), bukan emai
 
 ## Sebelum diposting
 
-1. Foto diri: taruh `public/foto-diri.webp` (potret 4:5, sekitar 512x640, latar polos) lalu isi `foto` di
-   `data/profil.ts` dengan `"/foto-diri.webp"`.
-2. Minggu 24 di `data/perjalanan.ts`: isi jumlah commit dan ringkasan yang sudah terjadi.
+1. Foto diri: SUDAH (8 Des, `public/foto-diri.webp` 512x640).
+2. Minggu 24 di `data/perjalanan.ts`: dihitung 8 Des; hitung ulang bila masih ada commit sampai 12 Des.
 3. Cek Lighthouse (Performance dan Accessibility minimal 80) di halaman yang sudah online.
