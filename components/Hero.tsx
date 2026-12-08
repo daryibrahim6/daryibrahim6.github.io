@@ -1,12 +1,13 @@
 import { profil } from "@/data/profil";
 import { perjalanan, totalCommit } from "@/data/perjalanan";
+import { versiTerakhir } from "@/data/proyek";
 import { FotoDiri } from "./FotoDiri";
 
 const angka = [
   { nilai: String(perjalanan.length), label: "minggu magang" },
   { nilai: totalCommit.toLocaleString("id-ID"), label: "commit" },
   { nilai: "23", label: "alur diaudit" },
-  { nilai: "0.3.27", label: "versi terakhir" },
+  { nilai: versiTerakhir, label: "versi terakhir" },
 ];
 
 export function Hero() {

@@ -1,6 +1,10 @@
 // Proyek magang. Aturan brief mentor: tanpa data internal, data klien, kode sumber, kredensial, atau foto layar
 // sistem kantor. Yang boleh: masalah, peran, stack, proses, pelajaran, dan hasil dalam angka.
-// Angka dicek 6 Des 2026 dari riwayat git, CHANGELOG, dan keluaran test.
+// Angka dicek 6 Des 2026 dari riwayat git, CHANGELOG, dan keluaran test; versi dan commit dicek ulang 8 Des 2026.
+import { totalCommit } from "./perjalanan";
+
+// Versi terakhir yang dirilis ke server dev (0.3.28, 7 Des 2026). Satu sumber untuk Hero dan bagian Proyek.
+export const versiTerakhir = "0.3.28";
 
 export const proyek = {
   nama: "KonsulExpert",
@@ -31,8 +35,8 @@ export const proyek = {
     { langkah: "Rilis", isi: "Versi naik, catatan rilis per peran ditulis, mentor review dan merge, lalu dicek ulang di server." },
   ],
   hasil: [
-    { angka: "1.540", label: "commit dalam 23 minggu" },
-    { angka: "0.2.1 → 0.3.27", label: "rilis bertahap lewat merge request" },
+    { angka: totalCommit.toLocaleString("id-ID"), label: "commit selama magang" },
+    { angka: `0.2.1 → ${versiTerakhir}`, label: "rilis bertahap lewat merge request" },
     { angka: "23", label: "alur aplikasi diaudit ulang berkala" },
     { angka: "4.700+", label: "unit test (Vitest)" },
     { angka: "1.000+", label: "skenario end-to-end (Playwright)" },

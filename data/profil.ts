@@ -10,9 +10,9 @@ export const profil = {
   prodi: "D4 Sistem Informasi Kota Cerdas",
   perusahaan: "PT BeOne Optima Solusi",
   periodeMagang: "1 Juli sampai 12 Desember 2026",
-  // Foto diri wajib di Hero (brief mentor). Taruh berkas di public/foto-diri.webp lalu isi path ini.
-  // Selama masih null, Hero menampilkan inisial dan situs BELUM boleh diposting.
-  foto: null as string | null,
+  // Foto diri wajib di Hero (brief mentor). Berkas public/foto-diri.webp: foto pilihan Dary 7 Des, dikecilkan ke
+  // 512x640 (4:5, dua kali ukuran tampil) tanpa metadata. Bila null, Hero menampilkan inisial.
+  foto: "/foto-diri.webp" as string | null,
   kontak: {
     email: "daryibrahimakram@gmail.com",
     linkedin: "https://www.linkedin.com/in/dary-ibrahim-akram/",

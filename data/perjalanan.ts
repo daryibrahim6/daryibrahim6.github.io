@@ -1,9 +1,9 @@
 // Perjalanan magang sebagai riwayat git: satu minggu = satu "commit".
 // - `commit`: jumlah commit Dary di proyek KonsulExpert minggu itu, dihitung dengan
-//   `git log --branches --remotes --author=Dary --no-merges` per minggu Senin sampai Minggu (6 Des 2026).
+//   `git log --branches --remotes --author=Dary --no-merges` per minggu Senin sampai Minggu (dihitung ulang 8 Des 2026).
 // - `pesan`: ringkasan laporan kegiatan mingguan yang sudah ditandatangani pembimbing industri.
 // - `pelajaran`: kegagalan nyata minggu itu dan apa yang dipelajari (brief mentor: cerita juga kegagalannya).
-// Minggu 24 diperbarui sebelum diposting.
+// Minggu 24 dihitung 8 Des pagi; dihitung ulang bila masih ada commit sampai magang berakhir 12 Des.
 
 export type Jenis = "feat" | "fix" | "test" | "docs" | "chore";
 
@@ -213,7 +213,7 @@ export const perjalanan: Minggu[] = [
     bulan: "Desember",
     jenis: "fix",
     pesan: "bedah 17 halaman panel admin (18 temuan) dan perbaikannya; test end-to-end yang gagal acak saat berganti akun",
-    commit: 124,
+    commit: 126,
     rilis: "0.3.26",
     pelajaran:
       "Test yang kadang lulus kadang gagal lebih berbahaya dari test yang selalu gagal. Cari akar masalahnya, jangan diulang sampai hijau.",
@@ -223,9 +223,9 @@ export const perjalanan: Minggu[] = [
     tanggal: "7-11 Des",
     bulan: "Desember",
     jenis: "docs",
-    pesan: "rilis 0.3.27 untuk panel admin, panduan pengguna per peran, dan serah terima proyek",
-    commit: 0,
-    rilis: "0.3.27",
+    pesan: "rilis 0.3.27 dan 0.3.28: panel admin, panduan pengguna per peran, perbaikan build Docker, dan serah terima proyek",
+    commit: 7,
+    rilis: "0.3.27 dan 0.3.28",
   },
 ];
 

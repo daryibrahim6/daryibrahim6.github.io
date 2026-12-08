@@ -13,6 +13,8 @@ export function FotoDiri() {
             alt={`Foto ${profil.nama}`}
             width={512}
             height={640}
+            // Foto menjadi elemen LCP (Lighthouse 8 Des): minta browser memuatnya lebih dulu.
+            fetchPriority="high"
             className="h-full w-full object-cover grayscale transition duration-500 group-hover:grayscale-0 motion-reduce:transition-none"
           />
         ) : (
