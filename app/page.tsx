@@ -3,6 +3,7 @@ import { Kontak } from "@/components/Kontak";
 import { Bendera, Navigasi } from "@/components/Navigasi";
 import { Perjalanan } from "@/components/Perjalanan";
 import { Proyek } from "@/components/Proyek";
+import { SampulBuka } from "@/components/SampulBuka";
 import { Skill } from "@/components/Skill";
 import { Tentang } from "@/components/Tentang";
 import { Tumpukan } from "@/components/Tumpukan";
@@ -14,6 +15,7 @@ import { Tumpukan } from "@/components/Tumpukan";
 export default function Beranda() {
   return (
     <>
+      <SampulBuka />
       <Navigasi />
       <Bendera />
       <Tumpukan />

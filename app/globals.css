@@ -406,6 +406,73 @@ body {
 }
 }
 
+/* ---------- Sampul pembuka (components/SampulBuka.tsx) ----------
+   Garis pulpen tergambar 0,1-0,65 dtk, lalu sampul terangkat ke atas sambil miring sedikit 0,7-1,2 dtk. */
+.sampul-buka {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background-color: #1b2a55;
+  background-image: radial-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1.2px);
+  background-size: 5px 5px;
+  box-shadow: 0 26px 54px rgb(0 0 0 / 0.3);
+  animation: angkat-sampul 0.5s cubic-bezier(0.6, 0, 0.3, 1) 0.7s forwards;
+}
+
+.sampul-label {
+  position: relative;
+  padding: 2rem 2.6rem 1.4rem;
+  background: #fffefb;
+  border-radius: 4px;
+  transform: rotate(-1.5deg);
+  box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.45);
+}
+
+.sampul-garis path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: gambar-garis 0.55s ease-out 0.1s forwards;
+}
+
+@keyframes angkat-sampul {
+  to {
+    transform: translateY(-115%) rotate(-2.5deg);
+    visibility: hidden;
+  }
+}
+
+@keyframes gambar-garis {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+[data-sampul="lewat"] .sampul-buka {
+  display: none;
+}
+
+/* Saat sampul diputar, sapuan stabilo di hero menunggu sampul terangkat supaya tidak selesai di balik sampul. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-sampul]) .stabilo {
+    animation-delay: 1.3s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sampul-buka {
+    display: none;
+  }
+}
+
+@media print {
+  .sampul-buka {
+    display: none;
+  }
+}
+
 /* Fokus keyboard selalu terlihat. */
 :focus-visible {
   outline: 2px solid var(--pulpen);
