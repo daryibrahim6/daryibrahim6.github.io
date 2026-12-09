@@ -16,13 +16,17 @@ function temaSekarang(): Tema {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
-// Saat build statis belum ada dokumen; tombol menulis "tema" sampai halaman terbaca di peramban.
+// Saat build statis belum ada dokumen; tombol belum menyatakan tekan atau tidak sampai halaman terbaca di peramban.
 function temaServer(): Tema | null {
   return null;
 }
 
+// Tombol ikon (9 Des 2026: teks "Mode gelap" terasa janggal). Pola aksesibel: nama tetap "Mode gelap" dan
+// aria-pressed menyatakan nyala atau mati (hidde.blog/dark-light). Ikon menunjukkan tujuan: bulan saat terang
+// (klik untuk gelap), matahari saat gelap (klik untuk terang). Area sentuh 40px.
 export function TemaToggle() {
   const tema = useSyncExternalStore<Tema | null>(langganan, temaSekarang, temaServer);
+  const gelap = tema === "dark";
 
   function ganti() {
     const baru: Tema = temaSekarang() === "dark" ? "light" : "dark";
@@ -34,16 +38,28 @@ export function TemaToggle() {
     }
   }
 
-  // Teks tombol menyebut aksinya ("mode gelap" = pindah ke gelap), jadi tidak memakai aria-pressed sekaligus.
-  const aksi = tema === null ? "Tema" : tema === "dark" ? "Mode terang" : "Mode gelap";
   return (
     <button
       type="button"
       onClick={ganti}
-      aria-label={tema === null ? "Ganti tema" : `Ganti ke ${aksi.toLowerCase()}`}
-      className="border-teks/20 hover:border-pulpen hover:text-pulpen rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors"
+      aria-label="Mode gelap"
+      aria-pressed={tema === null ? undefined : gelap}
+      title={gelap ? "Ganti ke mode terang" : "Ganti ke mode gelap"}
+      className="hover:text-pulpen hover:bg-latar/70 inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors"
     >
-      {aksi}
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+        {gelap ? (
+          <>
+            <circle cx="12" cy="12" r="4.5" />
+            <path
+              strokeLinecap="round"
+              d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"
+            />
+          </>
+        ) : (
+          <path strokeLinejoin="round" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+        )}
+      </svg>
     </button>
   );
 }

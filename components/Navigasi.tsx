@@ -1,6 +1,7 @@
 import { TemaToggle } from "./TemaToggle";
 
-// Satu daftar tautan untuk dua tampilan: bilah atas (layar kecil dan sedang) dan post-it di tepi kertas (layar lebar).
+// Satu daftar bagian untuk tiga pemakai: bilah atas (layar kecil dan sedang), post-it di tepi lembar (layar lebar),
+// dan warna selotip judul tiap bagian (komponen Bagian). Warna post-it juga warna penanda bab.
 export const tautan = [
   { href: "#tentang", label: "Tentang", warna: "#ffd84d" },
   { href: "#proyek", label: "Proyek", warna: "#8fc7ff" },
@@ -9,6 +10,7 @@ export const tautan = [
   { href: "#kontak", label: "Kontak", warna: "#d4c2ff" },
 ];
 
+// Post-it butuh ruang di kanan lembar (lebar lembar 72rem + post-it 7,5rem di kedua sisi): hanya tampil mulai 1360px.
 export function Navigasi() {
   return (
     <header className="bg-meja/85 sticky top-0 z-40 backdrop-blur">
@@ -16,16 +18,21 @@ export function Navigasi() {
         <a href="#" className="tangan text-2xl font-bold">
           Dary
         </a>
-        <ul className="text-redup ml-auto hidden gap-5 text-sm font-medium sm:flex lg:hidden">
+        <ul className="text-redup ml-auto hidden gap-5 text-sm font-medium sm:flex lebar:hidden">
           {tautan.map((t) => (
             <li key={t.href}>
-              <a href={t.href} className="hover:text-teks transition-colors">
+              <a
+                href={t.href}
+                data-penanda=""
+                className="hover:text-teks aria-[current]:text-teks decoration-2 underline-offset-[6px] transition-colors aria-[current]:underline"
+                style={{ textDecorationColor: t.warna }}
+              >
                 {t.label}
               </a>
             </li>
           ))}
         </ul>
-        <div className="ml-auto sm:ml-0 lg:ml-auto">
+        <div className="ml-auto sm:ml-0 lebar:ml-auto">
           <TemaToggle />
         </div>
       </nav>
@@ -35,14 +42,22 @@ export function Navigasi() {
   );
 }
 
-// Post-it di tepi kanan kertas, ikut menempel saat digulir. Hanya di layar lebar; di layar kecil memakai bilah atas.
+// Post-it di tepi kanan lembar, tetap di tempat saat digulir; post-it bab yang sedang dibaca keluar penuh.
 export function Bendera() {
   return (
-    <nav aria-label="Bagian halaman" className="absolute top-0 bottom-0 left-full hidden lg:block">
-      <ul className="sticky top-28 space-y-2">
+    <nav
+      aria-label="Bagian halaman"
+      className="fixed top-28 left-[calc(50%+36rem)] z-30 hidden lebar:block"
+    >
+      <ul className="space-y-2">
         {tautan.map((t) => (
           <li key={t.href}>
-            <a href={t.href} className="bendera" style={{ "--warna": t.warna } as React.CSSProperties}>
+            <a
+              href={t.href}
+              data-penanda=""
+              className="bendera"
+              style={{ "--warna": t.warna } as React.CSSProperties}
+            >
               {t.label}
             </a>
           </li>

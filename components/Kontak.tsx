@@ -1,35 +1,82 @@
 import { profil } from "@/data/profil";
-import { Bagian } from "./Bagian";
+import { tautan } from "./Navigasi";
+import { SalinEmail } from "./SalinEmail";
 
-// Kontak ditampilkan seperti keluaran `git remote -v`.
-const remote = [
-  { nama: "email", href: `mailto:${profil.kontak.email}`, teks: profil.kontak.email },
-  { nama: "linkedin", href: profil.kontak.linkedin, teks: profil.kontak.linkedin.replace("https://www.", "") },
-  { nama: "github", href: profil.kontak.github, teks: profil.kontak.github.replace("https://", "") },
+const warna = tautan.find((t) => t.href === "#kontak")?.warna ?? "#d4c2ff";
+
+const lain = [
+  { nama: "LinkedIn", href: profil.kontak.linkedin },
+  { nama: "GitHub", href: profil.kontak.github },
 ];
 
+// Lembar terakhir: sampul belakang buku yang gelap. Kalimat ajakan besar dengan foto kecil di dalam kalimat (ciri
+// penutup jeremiebouchard.com). Email jadi tombol utama; LinkedIn dan GitHub di bawahnya. Kaki halaman ada di sini.
 export function Kontak() {
   return (
-    <Bagian id="kontak" perintah="git remote -v" judul="Kontak">
-      <p className="text-redup max-w-2xl leading-relaxed">
-        Terbuka untuk ngobrol soal pekerjaan fullstack, pengujian, atau proyek yang butuh orang teliti. Cara paling cepat:
-        email.
-      </p>
-      <ul className="border-garis bg-kartu mt-6 divide-y divide-[var(--garis)] overflow-hidden rounded-2xl border font-mono text-sm">
-        {remote.map((r) => (
-          <li key={r.nama}>
-            <a
-              href={r.href}
-              {...(r.nama === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-              className="hover:bg-latar flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-4 transition-colors"
-            >
-              <span className="text-hash w-20">{r.nama}</span>
-              <span className="break-all">{r.teks}</span>
-              <span className="text-redup ml-auto text-xs">(push)</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </Bagian>
+    <section
+      id="kontak"
+      aria-labelledby="kontak-judul"
+      className="lembar sampul flex min-h-[100svh] flex-col px-5 pt-14 pb-8 sm:px-10 sm:pt-20"
+      style={{ "--pekat-selotip": "88%" } as React.CSSProperties}
+    >
+      {/* Setinggi layar: di akhir halaman sampul belakang menutup seluruh layar, seperti buku yang ditutup. */}
+      <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col">
+        <h2 id="kontak-judul" className="text-xl font-extrabold text-[#1f1d1a]">
+          <span className="selotip-judul" style={{ "--warna": warna } as React.CSSProperties}>
+            Kontak
+          </span>
+        </h2>
+        <p className="mt-6 text-[clamp(3.2rem,11vw,8.5rem)] leading-[0.92] font-extrabold tracking-[-0.045em]">
+          Ayo{" "}
+          {profil.foto && (
+            // eslint-disable-next-line @next/next/no-img-element -- situs statis; hiasan, foto yang sama dengan hero
+            <img
+              src={profil.foto}
+              alt=""
+              width={512}
+              height={640}
+              loading="lazy"
+              className="inline-block h-[0.78em] w-[1.35em] rounded-full object-cover object-[50%_28%] align-[-0.06em] grayscale"
+            />
+          )}{" "}
+          ngobrol.
+        </p>
+        <p className="text-sampul-redup mt-8 max-w-xl text-lg leading-relaxed">
+          Terbuka untuk pekerjaan fullstack, pengujian, atau proyek yang butuh orang teliti. Paling cepat lewat email.
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={`mailto:${profil.kontak.email}`}
+            className="rounded-md bg-[#ffe45e] px-4 py-3 text-sm font-bold break-all text-[#1f1d1a] transition hover:bg-[#fff0a0] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
+          >
+            {profil.kontak.email}
+          </a>
+          <SalinEmail email={profil.kontak.email} />
+        </div>
+        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          {lain.map((l) => (
+            <li key={l.nama}>
+              <a
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="decoration-sampul-teks/40 hover:decoration-sampul-teks font-semibold underline decoration-2 underline-offset-4"
+              >
+                {l.nama}
+                <span className="sr-only"> (buka di tab baru)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <footer className="text-sampul-redup mt-auto border-t border-white/15 pt-6 text-sm leading-relaxed">
+          <p>
+            Dibuat dengan Next.js dan Tailwind CSS, di-deploy ke GitHub Pages lewat GitHub Actions. Huruf Plus Jakarta Sans
+            dan Kalam (SIL Open Font License). Tidak memuat data, kode, atau foto layar sistem kantor.
+          </p>
+        </footer>
+      </div>
+    </section>
   );
 }

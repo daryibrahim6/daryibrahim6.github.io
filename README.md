@@ -1,7 +1,15 @@
-# Portfolio magang Dary Ibrahim Akram
+# Portfolio Dary Ibrahim Akram
 
-Situs portfolio magang Fullstack Developer di PT BeOne Optima Solusi (1 Juli sampai 12 Desember 2026), dengan konsep
-**riwayat git**: satu minggu magang = satu commit, skill sebelum dan sesudah = `git diff`, proyek = `README`.
+Situs portfolio Fullstack Developer dengan cerita utama magang di PT BeOne Optima Solusi (1 Juli sampai 12 Desember
+2026), dengan konsep **buku catatan magang** (desain ulang 9 Des 2026). Konsepnya gabungan satu ciri dari empat situs
+referensi pilihan Dary, ditulis ulang sendiri (bukan salinan):
+
+| Referensi | Ciri yang diambil | Di situs ini |
+|---|---|---|
+| cyanswim.work | bahan buku catatan | kertas titik, polaroid, selotip, tulisan pulpen, menu post-it |
+| dada-montreal.ca | lembar yang naik menutupi lembar sebelumnya, warna per bab | tiap bagian selembar kertas yang bertumpuk; selotip judul berwarna bab |
+| jeremiebouchard.com | nama besar ditimpa foto, penutup dengan foto di dalam kalimat | hero dan sampul belakang (Kontak) |
+| hellomomo.co | satu kalimat sikap berukuran besar | pembuka bagian Tentang |
 
 Alamat: <https://daryibrahim6.github.io>
 
@@ -17,34 +25,41 @@ npm run build    # hasil statis di folder out/
 
 | Berkas | Isi |
 |---|---|
-| `data/profil.ts` | Nama, kalimat satu baris, foto, kontak, dan bagian Tentang saya. Semua teks pribadi di sini. |
-| `data/perjalanan.ts` | 24 minggu magang: ringkasan, jumlah commit asli per minggu, rilis, dan pelajaran dari kegagalan. |
-| `data/bab.ts` | 6 bab perjalanan (satu bab satu bulan): tantangan, keputusan, hasil, diringkas dari minggu-minggu di `perjalanan.ts`; commit dan rilis dihitung dari data itu. |
-| `data/proyek.ts` | Proyek KonsulExpert: masalah, peran, stack, proses kerja, dan hasil dalam angka. |
-| `data/skill.ts` | Skill sebelum (portfolio Februari 2026) lawan sesudah magang, dalam format diff. |
+| `data/profil.ts` | Nama, peran, kalimat satu baris, kalimat sikap, tulisan di balik polaroid, foto, kontak, dan bagian Tentang saya. Semua teks pribadi di sini. |
+| `data/perjalanan.ts` | 24 minggu magang: ringkasan per minggu dan pelajaran dari kegagalan. |
+| `data/bab.ts` | 6 bab perjalanan (satu bab satu bulan): tantangan, keputusan, hasil, diringkas dari minggu-minggu di `perjalanan.ts`. |
+| `data/proyek.ts` | Proyek KonsulExpert: masalah per peran pengguna, peran saya, alat, cara kerja, hasil, dan langkah sketsa alur. |
+| `data/skill.ts` | Skill per kelompok: sebelum (portfolio Februari 2026), sesudah magang, dan yang tetap. |
 | `app/layout.tsx` | Kerangka HTML, huruf (next/font), metadata, dan skrip tema yang jalan sebelum halaman tampil. |
-| `app/page.tsx` | Satu halaman yang menyusun semua bagian sesuai urutan brief mentor. |
-| `app/globals.css` | Warna terang dan gelap sebagai variabel CSS, dipakai Tailwind lewat `@theme inline`. |
-| `components/*.tsx` | Satu komponen per bagian. Hanya `TemaToggle`, `Terminal`, dan `AngkaNaik` (angka commit menghitung naik) yang berjalan di browser (`"use client"`). |
+| `app/page.tsx` | Satu halaman yang menyusun semua lembar sesuai urutan brief mentor. |
+| `app/globals.css` | Warna terang dan gelap sebagai variabel CSS (dipakai Tailwind lewat `@theme inline`) dan benda buku catatan: lembar, selotip, polaroid, sketsa, catatan tempel, post-it. |
+| `components/*.tsx` | Satu komponen per bagian. Yang berjalan di browser (`"use client"`) hanya `TemaToggle` (ganti tema), `FotoDiri` (polaroid dibalik), `SalinEmail` (salin email), dan `Tumpukan` (ukur tinggi lembar dan tandai bab di menu). |
 | `.github/workflows/deploy.yml` | Build otomatis dan terbit ke GitHub Pages setiap push ke branch `site`. |
 
 Keputusan teknis singkat:
 
 - **Ekspor statis** (`output: "export"` di `next.config.ts`): tidak perlu server, gratis di GitHub Pages, dan cepat.
 - **Data terpisah dari tampilan**: mengganti teks tidak perlu menyentuh komponen.
-- **Aksesibilitas**: tautan "Lewati ke isi utama", fokus keyboard terlihat, `<details>` untuk pelajaran (bisa dibuka
-  dengan keyboard tanpa JavaScript), simbol `+` dan `-` di diff dibacakan sebagai "Sesudah" dan "Sebelum" untuk pembaca
-  layar, animasi berhenti bila pengguna memilih gerak dikurangi.
-- **Jalur perjalanan dan micro-interactions** (desain ulang 8 Des 2026): garis jalur terisi saat digulir, titik bab
-  menyala di tengah layar, batang commit tumbuh, bilah progres baca, kartu terangkat saat disentuh. Semuanya CSS
-  scroll-driven animation (`animation-timeline`) yang hanya ditambahkan bila browser mendukung dan pengguna tidak
-  memilih gerak dikurangi; keadaan bawaannya sudah keadaan akhir, jadi tidak ada isi yang tersembunyi.
-- **Easter egg**: terminal di kaki halaman; ketik `help`.
+- **Lembar bertumpuk**: tiap lembar `position: sticky` dengan `top: min(0px, 100svh - tinggi lembar)`, jadi lembar
+  menempel tepat saat ujung bawahnya sampai di bawah layar, lalu lembar berikutnya naik menutupinya. Tinggi lembar
+  diukur `Tumpukan` lewat `ResizeObserver`. Tanpa JavaScript, atau bila pengguna memilih gerak dikurangi, halaman
+  menggulir biasa. Lembar yang memuat fokus keyboard kembali ke alur biasa dan naik ke atas supaya elemen berfokus
+  tidak tertutup atau terlempar ke luar layar (WCAG 2.4.11); `scroll-padding-top` menjaga fokus tidak tertutup bilah
+  atas.
+- **Aksesibilitas**: tautan "Lewati ke isi utama", fokus keyboard terlihat, tombol tema dengan nama tetap "Mode gelap"
+  dan `aria-pressed`, menu menandai bab yang sedang dibaca dengan `aria-current`, `<details>` untuk catatan per minggu
+  (bisa dibuka dengan keyboard tanpa JavaScript), catatan lama skill memakai `<del>`, animasi berhenti bila pengguna
+  memilih gerak dikurangi.
+- **Gerak kecil**: stabilo menyapu kalimat pembuka, garis tinta perjalanan terisi saat digulir, titik bab menyala,
+  bilah progres baca, polaroid lurus dan berwarna saat disentuh. Animasi gulir memakai CSS `animation-timeline` yang
+  hanya ditambahkan bila browser mendukung; keadaan bawaannya sudah keadaan akhir, jadi tidak ada isi yang tersembunyi.
+- **Easter egg**: polaroid di halaman depan bisa dibalik (klik), belakangnya berisi catatan pulpen. Idenya dari brief
+  mentor ("hari pertama lawan hari terakhir").
 
 ## Aturan isi (dari brief mentor)
 
 Tidak memuat data internal, data klien, kode sumber kantor, kredensial, atau foto layar sistem kantor. Proyek kantor
-diceritakan lewat masalah, peran, proses, pelajaran, dan angka.
+diceritakan lewat masalah, peran, proses, pelajaran, dan angka; alurnya digambar ulang sebagai sketsa garis tangan.
 
 ## Menerbitkan pertama kali
 
@@ -63,5 +78,5 @@ Commit memakai email portfolio (`git config user.email` di repo ini), bukan emai
 ## Sebelum diposting
 
 1. Foto diri: SUDAH (8 Des, `public/foto-diri.webp` 512x640).
-2. Minggu 24 di `data/perjalanan.ts`: dihitung 8 Des; hitung ulang bila masih ada commit sampai 12 Des.
+2. Minggu 24 di `data/perjalanan.ts`: perbarui ringkasannya bila ada pekerjaan baru sampai 12 Des.
 3. Cek Lighthouse (Performance dan Accessibility minimal 80) di halaman yang sudah online.

@@ -1,29 +1,26 @@
 import { profil, tentang } from "@/data/profil";
-import { Bagian } from "./Bagian";
+import { Bagian, Baris } from "./Bagian";
 
-// "Tentang saya" sebagai halaman catatan: label tulisan tangan di kiri, isi di kanan.
-const baris = "grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-8";
-
+// "Tentang saya": dibuka satu kalimat sikap berukuran besar (ciri hellomomo.co), lalu catatan dengan label tulisan
+// tangan di kiri dan isi di kanan.
 export function Tentang() {
   return (
-    <Bagian id="tentang" perintah="cat README.md" judul="Tentang saya">
-      <div className="max-w-3xl space-y-8 leading-relaxed">
-        <div className={baris}>
-          <h3 className="tangan text-2xl">Latar</h3>
-          <div className="space-y-2">
+    <Bagian id="tentang" judul="Tentang saya">
+      <p className="max-w-4xl text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-6xl">{profil.sikap}</p>
+      <p className="tangan mt-3 text-xl">pegangan saya selama magang</p>
+
+      <div className="mt-14 max-w-4xl space-y-8 leading-relaxed">
+        <Baris label="Latar">
+          <div className="text-redup space-y-2">
             {tentang.latar.map((p) => (
-              <p key={p} className="text-redup">
-                {p}
-              </p>
+              <p key={p}>{p}</p>
             ))}
           </div>
-        </div>
-        <div className={baris}>
-          <h3 className="tangan text-2xl">Kenapa programming</h3>
+        </Baris>
+        <Baris label="Kenapa programming">
           <p className="text-redup">{tentang.kenapaProgramming}</p>
-        </div>
-        <div className={baris}>
-          <h3 className="tangan text-2xl">Minat</h3>
+        </Baris>
+        <Baris label="Minat">
           <ul className="text-redup space-y-1">
             {tentang.minat.map((m) => (
               <li key={m} className="flex gap-2">
@@ -34,14 +31,13 @@ export function Tentang() {
               </li>
             ))}
           </ul>
-        </div>
-        <div className={baris}>
-          <h3 className="tangan text-2xl">Magang</h3>
+        </Baris>
+        <Baris label="Magang">
           <p className="text-redup">
-            {profil.peran} di {profil.perusahaan}, {profil.periodeMagang}, untuk Program Magang Industri {profil.prodi},{" "}
-            {profil.kampus}.
+            {profil.peranMagang} di {profil.perusahaan}, {profil.periodeMagang}, untuk Program Magang Industri{" "}
+            {profil.prodi}, {profil.kampus}.
           </p>
-        </div>
+        </Baris>
       </div>
     </Bagian>
   );

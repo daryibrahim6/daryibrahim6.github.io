@@ -1,36 +1,64 @@
+"use client";
+
+import { useState } from "react";
 import { profil } from "@/data/profil";
 
-// Foto diri sebagai polaroid yang ditempel selotip di halaman. Saat disentuh kursor, polaroid jadi lurus dan foto
-// berubah dari hitam putih ke berwarna. Selama foto belum ada, tampil inisial.
-export function FotoDiri() {
+// Foto diri sebagai polaroid yang ditempel selotip. Disentuh kursor: jadi lurus dan foto berubah dari hitam putih ke
+// berwarna. Diklik: polaroid dibalik dan belakangnya berisi catatan pulpen (easter egg pengganti terminal, 9 Des 2026;
+// ide "hari pertama lawan hari terakhir" dari brief mentor).
+// Tombol menutupi seluruh polaroid supaya mudah diklik, tetapi foto tetap di luar tombol sehingga teks alternatifnya
+// tetap terbaca pembaca layar. Muka yang sedang tidak terlihat disembunyikan dari pembaca layar.
+export function FotoDiri({ kelas = "" }: { kelas?: string }) {
+  const [balik, setBalik] = useState(false);
+
   return (
-    <figure className="polaroid group relative mx-auto w-56 sm:w-64">
-      <span aria-hidden="true" className="selotip -top-3 left-1/2 -translate-x-1/2 rotate-[-4deg]" />
-      <div className="relative aspect-[4/5] overflow-hidden bg-neutral-200">
-        {profil.foto ? (
-          // eslint-disable-next-line @next/next/no-img-element -- situs statis; foto sudah dikecilkan manual
-          <img
-            src={profil.foto}
-            alt={`Foto ${profil.nama}`}
-            width={512}
-            height={640}
-            // Foto menjadi elemen LCP (Lighthouse 8 Des): minta browser memuatnya lebih dulu.
-            fetchPriority="high"
-            className="h-full w-full object-cover grayscale transition duration-500 group-hover:grayscale-0 motion-reduce:transition-none"
-          />
-        ) : (
-          <div
-            role="img"
-            aria-label={`Inisial ${profil.nama}`}
-            className="flex h-full w-full items-center justify-center text-5xl font-bold text-neutral-500"
-          >
-            DIA
+    // Saat dibalik, polaroid diangkat ke depan (di atas nama besar di hero) supaya catatan di belakangnya tidak
+    // tertutup huruf nama (temuan foto 9 Des). Gaya inline supaya menang atas kelas z-index dari pemanggil.
+    <div
+      className={`polaroid group relative w-52 sm:w-60 ${kelas}`}
+      data-balik={balik ? "" : undefined}
+      style={balik ? { zIndex: 30 } : undefined}
+    >
+      <div className="balikan relative">
+        <div className="muka polaroid-kertas" aria-hidden={balik || undefined}>
+          <div className="relative aspect-[4/5] overflow-hidden bg-neutral-200">
+            {profil.foto && (
+              // eslint-disable-next-line @next/next/no-img-element -- situs statis; foto sudah dikecilkan manual
+              <img
+                src={profil.foto}
+                alt={`Foto ${profil.nama}`}
+                width={512}
+                height={640}
+                // Foto menjadi elemen LCP (Lighthouse 8 Des): minta browser memuatnya lebih dulu.
+                fetchPriority="high"
+                className="h-full w-full object-cover grayscale transition duration-500 group-hover:grayscale-0 motion-reduce:transition-none"
+              />
+            )}
           </div>
-        )}
+          <p className="tangan absolute right-0 bottom-2 left-0 text-center text-xl text-[#2747a6]">Dary, 2026</p>
+        </div>
+        <div
+          className="muka muka-belakang polaroid-kertas absolute inset-0 flex flex-col justify-center gap-3 px-5"
+          aria-hidden={!balik || undefined}
+        >
+          {profil.balikFoto.map((baris) => (
+            <p key={baris} className="tangan text-xl text-[#2747a6]">
+              {baris}
+            </p>
+          ))}
+        </div>
       </div>
-      <figcaption className="absolute right-0 bottom-2 left-0 text-center font-[family-name:var(--font-tangan)] text-xl text-[#2747a6]">
-        Dary, 2026
-      </figcaption>
-    </figure>
+      <span aria-hidden="true" className="selotip -top-3 left-1/2 z-10 -translate-x-1/2 rotate-[-4deg]" />
+      <button
+        type="button"
+        aria-pressed={balik}
+        onClick={() => setBalik((b) => !b)}
+        className="absolute inset-0 z-10 flex cursor-pointer items-end justify-end p-1.5"
+      >
+        <span className="tangan rounded bg-[#fdfdfb]/90 px-1.5 text-base text-[#2747a6] opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 motion-reduce:transition-none">
+          balik<span className="sr-only"> foto</span>
+        </span>
+      </button>
+    </div>
   );
 }

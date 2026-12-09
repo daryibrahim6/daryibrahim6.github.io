@@ -2,7 +2,7 @@
   "name": "daryibrahim6.github.io",
   "version": "1.0.0",
   "private": true,
-  "description": "Portfolio magang Dary Ibrahim Akram dengan konsep riwayat git",
+  "description": "Portfolio Dary Ibrahim Akram dengan konsep buku catatan magang",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
