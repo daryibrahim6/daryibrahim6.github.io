@@ -1,34 +1,29 @@
-import { DiffSkill } from "@/components/DiffSkill";
 import { Hero } from "@/components/Hero";
 import { Kontak } from "@/components/Kontak";
-import { Navigasi } from "@/components/Navigasi";
+import { Bendera, Navigasi } from "@/components/Navigasi";
 import { Perjalanan } from "@/components/Perjalanan";
 import { Proyek } from "@/components/Proyek";
+import { Skill } from "@/components/Skill";
 import { Tentang } from "@/components/Tentang";
-import { Terminal } from "@/components/Terminal";
+import { Tumpukan } from "@/components/Tumpukan";
 
 // Satu halaman, urutan sesuai brief mentor: Hero, Tentang saya, Proyek magang, Perjalanan, Skill, Kontak.
+// Setiap bagian adalah selembar kertas; saat digulir, lembar berikutnya naik menutupi lembar sebelumnya.
+// Lembar terakhir (Kontak) adalah sampul belakang. Post-it di tepi kanan menjadi menu di layar lebar.
 export default function Beranda() {
   return (
     <>
       <Navigasi />
-      <main id="isi" className="mx-auto max-w-5xl px-5">
+      <Bendera />
+      <Tumpukan />
+      <main id="isi" className="mx-auto max-w-6xl space-y-6 px-2 pt-2 pb-6 sm:px-6 lebar:px-0">
         <Hero />
         <Tentang />
         <Proyek />
         <Perjalanan />
-        <DiffSkill />
+        <Skill />
         <Kontak />
       </main>
-      <footer className="border-garis mt-10 border-t">
-        <div className="mx-auto max-w-5xl space-y-6 px-5 py-10">
-          <Terminal />
-          <p className="text-redup text-sm">
-            Dibuat dengan Next.js dan Tailwind CSS, di-deploy otomatis ke GitHub Pages lewat GitHub Actions. Tidak memuat
-            data, kode, atau foto layar sistem kantor.
-          </p>
-        </div>
-      </footer>
     </>
   );
 }

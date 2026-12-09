@@ -3,9 +3,17 @@
 
 export const profil = {
   nama: "Dary Ibrahim Akram",
-  peran: "Fullstack Developer Intern",
+  // Ditulis untuk perekrut supaya tetap berlaku sesudah magang selesai; jabatan resmi magang ada di `peranMagang`.
+  peran: "Fullstack Developer",
+  peranMagang: "Fullstack Developer Intern",
+  // Kalimat sikap berukuran besar di pembuka "Tentang saya" (ide dari hellomomo.co, ditulis sendiri).
+  sikap: "Belum dites, belum selesai.",
+  // Tulisan di balik polaroid (easter egg: foto bisa dibalik). Ide "hari pertama lawan hari terakhir" dari brief mentor.
+  balikFoto: ["1 Juli 2026: hari pertama.", "12 Desember 2026: hari terakhir.", "Di antaranya: 6 bab di bawah."],
   kalimatSatu:
     "Senang mengurai masalah rumit jadi langkah kecil, lalu membuktikan setiap langkahnya dengan test.",
+  // Potongan kalimatSatu yang diberi stabilo di Hero. Harus persis bagian dari kalimatSatu; bila tidak, tanpa stabilo.
+  sorot: "membuktikan setiap langkahnya dengan test",
   kampus: "Politeknik Negeri Indramayu",
   prodi: "D4 Sistem Informasi Kota Cerdas",
   perusahaan: "PT BeOne Optima Solusi",

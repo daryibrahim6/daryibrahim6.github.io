@@ -1,18 +1,25 @@
 // Proyek magang. Aturan brief mentor: tanpa data internal, data klien, kode sumber, kredensial, atau foto layar
 // sistem kantor. Yang boleh: masalah, peran, stack, proses, pelajaran, dan hasil dalam angka.
-// Angka dicek 6 Des 2026 dari riwayat git, CHANGELOG, dan keluaran test; versi dan commit dicek ulang 8 Des 2026.
-import { totalCommit } from "./perjalanan";
-
-// Versi terakhir yang dirilis ke server dev (0.3.28, 7 Des 2026). Satu sumber untuk Hero dan bagian Proyek.
-export const versiTerakhir = "0.3.28";
+// Angka dicek 6 Des 2026 dari CHANGELOG dan keluaran test. Jumlah commit dan nomor versi tidak ditampilkan lagi
+// (9 Des 2026): angka kuantitas, bukan hasil, dan konsep git dibuang atas permintaan Dary.
 
 export const proyek = {
   nama: "KonsulExpert",
   ringkas: "Marketplace konsultasi online: klien mencari ahli, memilih jadwal, membayar, lalu bertemu lewat video call.",
+  // Satu masalah per peran pengguna; `siapa` ditampilkan sebagai label tulisan tangan.
   masalah: [
-    "Orang yang butuh psikolog, konsultan pajak, atau konsultan hukum sulit membandingkan ahli, harga, dan jam kosong di satu tempat.",
-    "Konsultan butuh cara mengatur jadwal, menerima pembayaran, dan menjalankan sesi tanpa berpindah-pindah aplikasi.",
-    "Admin harus bisa memverifikasi konsultan, menengahi masalah sesi, dan mencairkan dana dengan jejak yang bisa diperiksa.",
+    {
+      siapa: "Klien",
+      isi: "Orang yang butuh psikolog, konsultan pajak, atau konsultan hukum sulit membandingkan ahli, harga, dan jam kosong di satu tempat.",
+    },
+    {
+      siapa: "Konsultan",
+      isi: "Butuh cara mengatur jadwal, menerima pembayaran, dan menjalankan sesi tanpa berpindah-pindah aplikasi.",
+    },
+    {
+      siapa: "Admin",
+      isi: "Harus bisa memverifikasi konsultan, menengahi masalah sesi, dan mencairkan dana dengan jejak yang bisa diperiksa.",
+    },
   ],
   peran: [
     "Fullstack Developer Intern: dari desain alur, database, API, tampilan, sampai test dan rilis.",
@@ -35,13 +42,10 @@ export const proyek = {
     { langkah: "Rilis", isi: "Versi naik, catatan rilis per peran ditulis, mentor review dan merge, lalu dicek ulang di server." },
   ],
   hasil: [
-    { angka: totalCommit.toLocaleString("id-ID"), label: "commit selama magang" },
-    { angka: `0.2.1 → ${versiTerakhir}`, label: "rilis bertahap lewat merge request" },
-    { angka: "23", label: "alur aplikasi diaudit ulang berkala" },
+    { angka: "23", label: "alur aplikasi diaudit ulang secara berkala" },
     { angka: "4.700+", label: "unit test (Vitest)" },
     { angka: "1.000+", label: "skenario end-to-end (Playwright)" },
-    { angka: "3", label: "peran pengguna: klien, konsultan, admin" },
   ],
-  // Diagram alur dibuat sendiri dengan HTML dan CSS, bukan foto layar aplikasi.
+  // Sketsa alur digambar sendiri dengan HTML dan CSS, bukan foto layar aplikasi (aturan brief mentor).
   alur: ["Cari konsultan", "Pilih paket dan jadwal", "Bayar", "Sesi video", "Laporan dan ulasan"],
 };

@@ -4,55 +4,88 @@
    jadi tidak ada kedipan tema saat dimuat. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Warna diambil dari kebiasaan tampilan git: kuning untuk hash, hijau untuk baris tambah, merah untuk baris hapus.
-   Semua pasangan teks dan latar sudah dicek kontrasnya minimal 4,5:1 (WCAG AA). */
+/* Konsep (9 Des 2026): buku catatan magang, gabungan satu ciri dari empat referensi pilihan Dary.
+   - cyanswim.work: bahan buku catatan (kertas titik, polaroid, selotip, tulisan pulpen sebagai aksen).
+   - dada-montreal.ca: lembar yang naik menutupi lembar sebelumnya, dan warna penanda per bab.
+   - jeremiebouchard.com: nama besar yang ditimpa foto, penutup gelap dengan foto di dalam kalimat.
+   - hellomomo.co: satu kalimat sikap berukuran besar.
+   Warna diambil dari benda di meja kerja. Semua pasangan teks dan latar dicek minimal 4,5:1 (WCAG AA). */
 :root {
-  --latar: #fbfaf7;
+  --meja: #d8d2c6;
+  --latar: #fffefb;
   --kartu: #ffffff;
-  --teks: #1c1b19;
-  --redup: #5b574f;
-  --garis: #e2ddd3;
-  --hash: #8a5a00;
-  --tambah: #17733a;
-  --tambah-latar: #e6f4ea;
-  --hapus: #c4232e;
-  --hapus-latar: #fdeceb;
-  --aksen: #0b6e66;
+  --teks: #1f1d1a;
+  --redup: #57534b;
+  --garis: #e4ded3;
+  --titik: #d9d3c8;
+  --pulpen: #2747a6;
+  --stabilo: #ffe45e;
+  --selotip: rgb(221 203 168 / 0.82);
+  --tempel: #fff1a8;
+  --sampul: #1b2a55;
+  --sampul-teks: #f4f0e6;
+  --sampul-redup: #c3c9dc;
+  /* Seberapa pekat warna selotip di belakang judul bagian. */
+  --pekat-selotip: 72%;
+  /* Tinggi bilah atas yang menempel (tombol tema h-10 + py-3 = 4rem). Lembar tidak boleh menempel di belakangnya. */
+  --bilah: 4rem;
 }
 
+/* Malam: buku yang sama di bawah lampu meja. */
 [data-theme="dark"] {
-  --latar: #0d1117;
-  --kartu: #161b22;
-  --teks: #e6edf3;
-  --redup: #9ba3ad;
-  --garis: #30363d;
-  --hash: #e3b341;
-  --tambah: #3fb950;
-  --tambah-latar: #12261b;
-  --hapus: #ff7b72;
-  --hapus-latar: #2d1416;
-  --aksen: #5fd4c6;
+  --meja: #121418;
+  --latar: #1d2026;
+  --kartu: #23272e;
+  --teks: #ebe7df;
+  --redup: #a7a196;
+  --garis: #343941;
+  --titik: #2f343c;
+  --pulpen: #9db7ff;
+  --stabilo: rgb(255 214 64 / 0.32);
+  --selotip: rgb(168 150 116 / 0.55);
+  --tempel: #3b3622;
+  --sampul: #0e1630;
+  --sampul-teks: #ebe7df;
+  --sampul-redup: #a9b0c6;
+  --pekat-selotip: 34%;
+}
+
+/* Titik henti "lebar" (1360px): lembar 72rem ditambah ruang post-it 7,5rem di kedua sisi. Didaftarkan di tema supaya
+   urutannya dijamin sesudah sm/md/lg/xl; varian bebas min-[1360px] kalah urutan dari sm:flex sehingga menu atas
+   dan post-it tampil bersamaan di 1440px (temuan foto 9 Des). */
+@theme {
+  --breakpoint-lebar: 85rem;
 }
 
 @theme inline {
+  --color-meja: var(--meja);
   --color-latar: var(--latar);
   --color-kartu: var(--kartu);
   --color-teks: var(--teks);
   --color-redup: var(--redup);
   --color-garis: var(--garis);
-  --color-hash: var(--hash);
-  --color-tambah: var(--tambah);
-  --color-tambah-latar: var(--tambah-latar);
-  --color-hapus: var(--hapus);
-  --color-hapus-latar: var(--hapus-latar);
-  --color-aksen: var(--aksen);
+  --color-pulpen: var(--pulpen);
+  --color-tempel: var(--tempel);
+  --color-sampul: var(--sampul);
+  --color-sampul-teks: var(--sampul-teks);
+  --color-sampul-redup: var(--sampul-redup);
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-tangan: var(--font-kalam), "Segoe Print", cursive;
 }
 
+/* scroll-padding-top setinggi bilah atas yang menempel: tujuan tautan menu dan elemen yang difokus keyboard berhenti
+   di bawah bilah itu, tidak tertutup (uji keyboard 9 Des). Menggantikan scroll-mt per bagian. */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  scroll-padding-bottom: 1rem;
   color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 [data-theme="dark"] {
@@ -60,79 +93,246 @@ html {
 }
 
 body {
-  background: var(--latar);
+  background: var(--meja);
   color: var(--teks);
 }
 
-/* Fokus keyboard selalu terlihat. */
-:focus-visible {
-  outline: 2px solid var(--aksen);
-  outline-offset: 3px;
-  border-radius: 4px;
+/* Kelas benda di bawah ini masuk layer components supaya kelas utilitas Tailwind (misalnya warna teks) tetap bisa
+   menimpanya di tempat tertentu. */
+@layer components {
+/* ---------- Lembar kertas ---------- */
+
+/* Selembar kertas titik di atas meja. Titik dari CSS, tanpa gambar, jadi tidak menambah berat halaman.
+   Bayangan atas terlihat saat lembar ini naik menutupi lembar sebelumnya. */
+.lembar {
+  position: relative;
+  background-color: var(--latar);
+  background-image: radial-gradient(var(--titik) 1.1px, transparent 1.4px);
+  background-size: 22px 22px;
+  background-position: 11px 11px;
+  border-radius: 6px;
+  box-shadow:
+    0 -14px 32px -22px rgb(40 30 20 / 0.45),
+    0 1px 2px rgb(40 30 20 / 0.08),
+    0 12px 32px -12px rgb(40 30 20 / 0.28);
 }
 
-/* Kursor terminal berkedip; berhenti untuk pengguna yang memilih gerak dikurangi. */
-@keyframes kedip {
-  50% {
-    opacity: 0;
+/* Sampul belakang: lembar terakhir, karton gelap tanpa titik. Di ujung halaman sampul mengisi seluruh layar di bawah
+   bilah atas: tinggi layar dikurangi bilah dan jarak bawah halaman (pb-6 = 1.5rem di app/page.tsx). Kalau dibuat
+   100svh penuh, tepi atasnya naik ke belakang bilah dan judul "Kontak" terpotong (PORTO-OPEN-01). */
+.sampul {
+  min-height: calc(100svh - var(--bilah) - 1.5rem);
+  background-color: var(--sampul);
+  background-image: none;
+  color: var(--sampul-teks);
+}
+
+/* Lembar bertumpuk (ciri dada-montreal.ca): lembar menempel saat ujung bawahnya sampai di bawah layar, lalu lembar
+   berikutnya naik menutupinya. Tinggi tiap lembar (--tinggi) diukur komponen Tumpukan. Lembar yang lebih pendek dari
+   layar menempel tepat di bawah bilah atas, bukan di belakangnya (batas atas var(--bilah)). Tanpa JavaScript, atau
+   bila pengguna memilih gerak dikurangi, halaman menggulir biasa. */
+@media (prefers-reduced-motion: no-preference) {
+  .lembar[data-tumpuk] {
+    position: sticky;
+    top: min(var(--bilah), calc(100svh - var(--tinggi, 0px)));
+  }
+
+  /* Fokus keyboard tidak boleh tertutup atau terlempar ke luar layar (WCAG 2.4.11). Uji Tab mundur 9 Des: saat
+     lembar sedang menempel, browser menghitung gulir dari posisi tempel, lalu lembar lepas dan elemen berfokus
+     berpindah ke luar layar. Jadi lembar yang memuat fokus keyboard kembali ke alur biasa dan naik ke atas.
+     Hanya fokus keyboard (:focus-visible), jadi klik tetikus tidak mengubah tumpukan. */
+  .lembar[data-tumpuk]:has(:focus-visible) {
+    position: relative;
+    top: auto;
+    z-index: 1;
   }
 }
 
-.kursor {
-  animation: kedip 1.1s steps(1) infinite;
+/* ---------- Tulisan ---------- */
+
+/* Catatan tulisan tangan dengan tinta pulpen biru. Hanya untuk catatan pendek, bukan isi bacaan. */
+.tangan {
+  font-family: var(--font-tangan);
+  color: var(--pulpen);
+  line-height: 1.25;
 }
 
-/* Muncul halus saat digulir. Tanpa JavaScript: memakai animation-timeline bila browser mendukung. */
-@supports (animation-timeline: view()) {
-  .muncul {
-    animation: naik linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 30%;
-  }
+/* Judul bagian ditempeli selotip berwarna (warna bab, sama dengan warna post-it menu). */
+.selotip-judul {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  padding: 0 0.3em;
+  margin-left: -0.3em;
 }
 
-/* Hanya geser, tanpa memudar: dengan opacity, teks yang berhenti di tepi bawah layar tetap pudar (kontras axe 3,38,
-   di bawah 4,5). Geser kecil tetap memberi rasa muncul tanpa mengurangi keterbacaan. */
-@keyframes naik {
+.selotip-judul::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.14em 0 0.02em;
+  background: color-mix(in srgb, var(--warna) var(--pekat-selotip), transparent);
+  transform: rotate(-1.2deg);
+  clip-path: polygon(0 6%, 2% 30%, 0 52%, 2% 76%, 0 100%, 100% 94%, 98% 70%, 100% 46%, 98% 22%, 100% 0);
+}
+
+/* Stabilo: keadaan bawaan sudah tersorot penuh; sapuan hanya diputar bila pengguna tidak memilih gerak dikurangi.
+   Teks di dalamnya memakai warna teks utama, bukan warisan warna redup: di mode gelap teks redup di atas stabilo
+   hanya 2,68:1 (temuan hitung kontras 9 Des); dengan warna teks utama 5,6:1 (gelap) dan 13:1 (terang). */
+.stabilo {
+  color: var(--teks);
+  background-color: transparent;
+  background-image: linear-gradient(var(--stabilo), var(--stabilo));
+  background-repeat: no-repeat;
+  background-size: 100% 62%;
+  background-position: 0 85%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  /* Sorotan pas di kata: tanpa lebihan supaya spasi sebelumnya dan tanda baca sesudahnya tetap terlihat wajar. */
+  padding: 0;
+}
+
+@keyframes sapu {
   from {
-    transform: translateY(16px);
+    background-size: 0% 62%;
+  }
+}
+
+/* ---------- Benda tempelan ---------- */
+
+/* Polaroid: miring sedikit, jadi lurus saat disentuh. Kertas fotonya ada di .polaroid-kertas (dua muka). */
+.polaroid {
+  transform: rotate(-3deg);
+  transition: transform 0.35s ease;
+}
+
+.polaroid:hover,
+.polaroid:focus-within {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.polaroid-kertas {
+  background: #fdfdfb;
+  padding: 0.6rem 0.6rem 2.6rem;
+  border-radius: 2px;
+  box-shadow:
+    0 1px 2px rgb(40 30 20 / 0.12),
+    0 14px 28px -10px rgb(40 30 20 / 0.35);
+}
+
+[data-theme="dark"] .polaroid-kertas {
+  background: #e9e6df;
+}
+
+/* Polaroid bisa dibalik (easter egg): muka belakang berisi catatan pulpen. */
+.balikan {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+[data-balik] .balikan {
+  transform: rotateY(180deg);
+}
+
+.muka {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.muka-belakang {
+  transform: rotateY(180deg);
+}
+
+/* Selotip kertas dengan ujung sobek. */
+.selotip {
+  position: absolute;
+  width: 6.5rem;
+  height: 1.7rem;
+  background: var(--selotip);
+  clip-path: polygon(3% 0, 97% 4%, 100% 30%, 97% 52%, 100% 78%, 96% 100%, 4% 96%, 0 72%, 3% 50%, 0 24%);
+}
+
+/* Catatan tempel (post-it) untuk pelajaran dari kegagalan. */
+.catatan-tempel {
+  background: var(--tempel);
+  border-radius: 2px;
+  box-shadow: 0 10px 18px -12px rgb(40 30 20 / 0.45);
+  transform: rotate(1.2deg);
+}
+
+.catatan-tempel:nth-child(even) {
+  transform: rotate(-1deg);
+}
+
+/* Kotak sketsa garis tangan: sudut tidak rata seperti digambar pulpen. */
+.sketsa {
+  border: 2px solid currentColor;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+
+.sketsa-2 {
+  border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+}
+
+/* Penanda halaman post-it di tepi kanan lembar. Bagian kiri bening seperti post-it flag plastik.
+   Penanda bab yang sedang dibaca (aria-current) keluar penuh. */
+.bendera {
+  display: block;
+  width: 7.5rem;
+  padding: 0.45rem 0.7rem 0.45rem 1.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1f1d1a;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--warna) 35%, transparent) 0 1rem, var(--warna) 1rem);
+  transform: translateX(-1rem);
+  transition: transform 0.2s ease;
+}
+
+.bendera:hover,
+.bendera:focus-visible,
+.bendera[aria-current] {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stabilo {
+    animation: sapu 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) 0.5s both;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .polaroid,
+  .balikan,
+  .bendera {
+    transition: none;
   }
-  .kursor,
-  .muncul {
-    animation: none;
+  .polaroid:hover,
+  .polaroid:focus-within {
+    transform: rotate(-3deg);
   }
 }
-
-/* ---------- Jalur perjalanan dan micro-interactions (desain ulang 8 Des 2026, pilihan Dary) ----------
-   Keadaan bawaan adalah keadaan AKHIR: jalur penuh, titik bab menyala, batang commit utuh, bilah progres disembunyikan.
-   Animasi hanya ditambahkan bila browser mendukung scroll-driven animation DAN pengguna tidak memilih gerak dikurangi,
-   jadi tidak ada isi yang tersembunyi di browser lama. Hanya transform dan warna yang dianimasikan (tanpa opacity,
-   lihat catatan .muncul di atas soal kontras). */
-
-.kartu-bab,
-.angkat {
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
 }
 
-.kartu-bab:hover,
-.kartu-bab:focus-within,
-.angkat:hover {
-  transform: translateY(-3px);
-  border-color: var(--aksen);
-  box-shadow: 0 12px 28px -14px rgb(0 0 0 / 0.25);
+/* Fokus keyboard selalu terlihat. */
+:focus-visible {
+  outline: 2px solid var(--pulpen);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
+
+.sampul :focus-visible {
+  outline-color: var(--stabilo);
+}
+
+/* ---------- Garis perjalanan dan bilah baca ----------
+   Keadaan bawaan adalah keadaan AKHIR: garis penuh, titik bab menyala, bilah baca disembunyikan. Animasi hanya
+   ditambahkan bila browser mendukung scroll-driven animation DAN pengguna tidak memilih gerak dikurangi, jadi tidak
+   ada isi yang tersembunyi di browser lama. Hanya transform dan warna yang dianimasikan (tanpa opacity: teks yang
+   berhenti di tepi layar dalam keadaan pudar gagal kontras axe). */
 
 .titik-bab {
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--aksen) 20%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--pulpen) 20%, transparent);
 }
 
 .baca-progres {
@@ -148,7 +348,6 @@ body {
 @keyframes nyala {
   from {
     background-color: var(--garis);
-    color: var(--redup);
     transform: scale(0.75);
     box-shadow: none;
   }
@@ -162,7 +361,7 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    /* Garis terisi sampai tengah layar: mulai saat awal jalur melewati tengah layar, penuh saat ujungnya lewat. */
+    /* Garis tinta terisi sampai tengah layar: mulai saat awal garis melewati tengah layar, penuh saat ujungnya lewat. */
     .jalur-isi {
       transform-origin: top;
       animation: isi-jalur linear both;
@@ -176,26 +375,11 @@ body {
       animation-range: cover 40% cover 50%;
     }
 
-    .batang-commit {
-      transform-origin: left;
-      animation: tumbuh linear both;
-      animation-timeline: view();
-      animation-range: entry 30% cover 40%;
-    }
-
     .baca-progres {
       display: block;
       transform-origin: left;
       animation: tumbuh linear both;
       animation-timeline: scroll(root);
     }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kartu-bab:hover,
-  .kartu-bab:focus-within,
-  .angkat:hover {
-    transform: none;
   }
 }

@@ -2,7 +2,7 @@ import { perjalanan, type Minggu } from "./perjalanan";
 
 // Perjalanan magang dibagi menjadi 6 bab, satu bab satu bulan (pilihan Dary 8 Des 2026: "jalur perjalanan per bab").
 // Isi tantangan, keputusan, dan hasil diringkas HANYA dari `pesan` dan `pelajaran` minggu-minggu di data/perjalanan.ts,
-// jadi setiap kalimat bisa ditelusuri ke laporan kegiatan mingguan. Angka commit dan rilis dihitung dari data yang sama.
+// jadi setiap kalimat bisa ditelusuri ke laporan kegiatan mingguan.
 
 export type Bab = {
   ke: number;
@@ -67,27 +67,10 @@ const isiBab: Bab[] = [
 
 export type BabLengkap = Bab & {
   minggu: Minggu[];
-  commit: number;
   rentang: string;
-  rilisAwal?: string;
-  rilisAkhir?: string;
 };
-
-// Nomor versi pertama dan terakhir yang disebut di kolom `rilis` minggu-minggu bab itu.
-function versiDari(minggu: Minggu[]) {
-  const semua = minggu.flatMap((m) => m.rilis?.match(/\d+\.\d+\.\d+/g) ?? []);
-  return { rilisAwal: semua[0], rilisAkhir: semua.at(-1) };
-}
 
 export const bab: BabLengkap[] = isiBab.map((b) => {
   const minggu = perjalanan.filter((m) => m.bulan === b.bulan);
-  return {
-    ...b,
-    minggu,
-    commit: minggu.reduce((jumlah, m) => jumlah + m.commit, 0),
-    rentang: `minggu ${minggu[0].ke}-${minggu.at(-1)!.ke}`,
-    ...versiDari(minggu),
-  };
+  return { ...b, minggu, rentang: `minggu ${minggu[0].ke} sampai ${minggu.at(-1)!.ke}` };
 });
-
-export const commitBabTerbanyak = Math.max(...bab.map((b) => b.commit));
