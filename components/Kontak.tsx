@@ -16,10 +16,11 @@ export function Kontak() {
     <section
       id="kontak"
       aria-labelledby="kontak-judul"
-      className="lembar sampul flex min-h-[100svh] flex-col px-5 pt-14 pb-8 sm:px-10 sm:pt-20"
+      className="lembar sampul flex flex-col px-5 pt-14 pb-8 sm:px-10 sm:pt-20"
       style={{ "--pekat-selotip": "88%" } as React.CSSProperties}
     >
-      {/* Setinggi layar: di akhir halaman sampul belakang menutup seluruh layar, seperti buku yang ditutup. */}
+      {/* Tinggi minimum ada di .sampul (globals.css): di akhir halaman sampul belakang mengisi seluruh layar di bawah
+          bilah atas, seperti buku yang ditutup. */}
       <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col">
         <h2 id="kontak-judul" className="text-xl font-extrabold text-[#1f1d1a]">
           <span className="selotip-judul" style={{ "--warna": warna } as React.CSSProperties}>

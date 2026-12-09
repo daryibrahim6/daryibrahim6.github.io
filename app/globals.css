@@ -27,6 +27,8 @@
   --sampul-redup: #c3c9dc;
   /* Seberapa pekat warna selotip di belakang judul bagian. */
   --pekat-selotip: 72%;
+  /* Tinggi bilah atas yang menempel (tombol tema h-10 + py-3 = 4rem). Lembar tidak boleh menempel di belakangnya. */
+  --bilah: 4rem;
 }
 
 /* Malam: buku yang sama di bawah lampu meja. */
@@ -115,20 +117,24 @@ body {
     0 12px 32px -12px rgb(40 30 20 / 0.28);
 }
 
-/* Sampul belakang: lembar terakhir, karton gelap tanpa titik. */
+/* Sampul belakang: lembar terakhir, karton gelap tanpa titik. Di ujung halaman sampul mengisi seluruh layar di bawah
+   bilah atas: tinggi layar dikurangi bilah dan jarak bawah halaman (pb-6 = 1.5rem di app/page.tsx). Kalau dibuat
+   100svh penuh, tepi atasnya naik ke belakang bilah dan judul "Kontak" terpotong (PORTO-OPEN-01). */
 .sampul {
+  min-height: calc(100svh - var(--bilah) - 1.5rem);
   background-color: var(--sampul);
   background-image: none;
   color: var(--sampul-teks);
 }
 
 /* Lembar bertumpuk (ciri dada-montreal.ca): lembar menempel saat ujung bawahnya sampai di bawah layar, lalu lembar
-   berikutnya naik menutupinya. Tinggi tiap lembar (--tinggi) diukur komponen Tumpukan. Tanpa JavaScript, atau bila
-   pengguna memilih gerak dikurangi, halaman menggulir biasa. */
+   berikutnya naik menutupinya. Tinggi tiap lembar (--tinggi) diukur komponen Tumpukan. Lembar yang lebih pendek dari
+   layar menempel tepat di bawah bilah atas, bukan di belakangnya (batas atas var(--bilah)). Tanpa JavaScript, atau
+   bila pengguna memilih gerak dikurangi, halaman menggulir biasa. */
 @media (prefers-reduced-motion: no-preference) {
   .lembar[data-tumpuk] {
     position: sticky;
-    top: min(0px, calc(100svh - var(--tinggi, 0px)));
+    top: min(var(--bilah), calc(100svh - var(--tinggi, 0px)));
   }
 
   /* Fokus keyboard tidak boleh tertutup atau terlempar ke luar layar (WCAG 2.4.11). Uji Tab mundur 9 Des: saat
