@@ -1,20 +1,21 @@
 import { TemaToggle } from "./TemaToggle";
 
-// Satu daftar bagian untuk tiga pemakai: bilah atas (layar kecil dan sedang), post-it di tepi lembar (layar lebar),
-// dan warna selotip judul tiap bagian (komponen Bagian). Warna post-it juga warna penanda bab.
+// Satu daftar bagian untuk tiga pemakai: bilah atas (layar kecil dan sedang), tab indeks di tepi lembar (layar lebar),
+// dan warna selotip judul tiap bagian (komponen Bagian). Pratinjau 10 Des (katalog CY-04): post-it pelangi diganti
+// tab indeks satu keluarga warna tinta, makin ke bawah makin pekat seperti pembatas buku yang bertumpuk.
 export const tautan = [
-  { href: "#tentang", label: "Tentang", warna: "#ffd84d" },
-  { href: "#proyek", label: "Proyek", warna: "#8fc7ff" },
-  { href: "#perjalanan", label: "Perjalanan", warna: "#9ee0a8" },
-  { href: "#skill", label: "Skill", warna: "#ffb3a7" },
-  { href: "#kontak", label: "Kontak", warna: "#d4c2ff" },
+  { href: "#tentang", label: "Tentang", warna: "#e3e8f6" },
+  { href: "#proyek", label: "Proyek", warna: "#d5ddf3" },
+  { href: "#perjalanan", label: "Perjalanan", warna: "#c7d2ef" },
+  { href: "#skill", label: "Skill", warna: "#b9c7eb" },
+  { href: "#kontak", label: "Kontak", warna: "#abbce7" },
 ];
 
-// Post-it butuh ruang di kanan lembar (lebar lembar 72rem + post-it 7,5rem di kedua sisi): hanya tampil mulai 1360px.
+// Tab indeks butuh ruang di kanan lembar: hanya tampil mulai titik henti "lebar" (1280px), menu atas disembunyikan.
 export function Navigasi() {
   return (
     <header className="bg-meja/85 sticky top-0 z-40 backdrop-blur">
-      <nav aria-label="Navigasi utama" className="mx-auto flex max-w-6xl items-center gap-4 px-5 py-3">
+      <nav aria-label="Navigasi utama" className="lebar-lembar mx-auto flex items-center gap-4 px-5 py-3">
         <a href="#" className="tangan text-2xl font-bold">
           Dary
         </a>
@@ -42,20 +43,18 @@ export function Navigasi() {
   );
 }
 
-// Post-it di tepi kanan lembar, tetap di tempat saat digulir; post-it bab yang sedang dibaca keluar penuh.
+// Tab indeks menempel di tepi kanan lembar, tetap di tempat saat digulir; tab bab yang sedang dibaca menonjol keluar
+// dan berwarna tinta penuh (aria-current dari komponen Tumpukan).
 export function Bendera() {
   return (
-    <nav
-      aria-label="Bagian halaman"
-      className="fixed top-28 left-[calc(50%+36rem)] z-30 hidden lebar:block"
-    >
-      <ul className="space-y-2">
+    <nav aria-label="Bagian halaman" className="tab-wadah fixed top-24 z-30 hidden lebar:block">
+      <ul className="space-y-1">
         {tautan.map((t) => (
           <li key={t.href}>
             <a
               href={t.href}
               data-penanda=""
-              className="bendera"
+              className="tab-indeks"
               style={{ "--warna": t.warna } as React.CSSProperties}
             >
               {t.label}

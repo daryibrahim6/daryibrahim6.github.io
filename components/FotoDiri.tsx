@@ -8,14 +8,16 @@ import { profil } from "@/data/profil";
 // ide "hari pertama lawan hari terakhir" dari brief mentor).
 // Tombol menutupi seluruh polaroid supaya mudah diklik, tetapi foto tetap di luar tombol sehingga teks alternatifnya
 // tetap terbaca pembaca layar. Muka yang sedang tidak terlihat disembunyikan dari pembaca layar.
-export function FotoDiri({ kelas = "" }: { kelas?: string }) {
+// `besar`: dipakai hero pratinjau 10 Des (foto setinggi blok nama); memuat berkas 800 px lewat srcset dan tidak memakai
+// lebar bawaan, karena lebarnya diatur pemanggil.
+export function FotoDiri({ kelas = "", besar = false }: { kelas?: string; besar?: boolean }) {
   const [balik, setBalik] = useState(false);
 
   return (
     // Saat dibalik, polaroid diangkat ke depan (di atas nama besar di hero) supaya catatan di belakangnya tidak
     // tertutup huruf nama (temuan foto 9 Des). Gaya inline supaya menang atas kelas z-index dari pemanggil.
     <div
-      className={`polaroid group relative w-52 sm:w-60 ${kelas}`}
+      className={`polaroid group relative ${besar ? "" : "w-52 sm:w-60"} ${kelas}`}
       data-balik={balik ? "" : undefined}
       style={balik ? { zIndex: 30 } : undefined}
     >
@@ -26,6 +28,8 @@ export function FotoDiri({ kelas = "" }: { kelas?: string }) {
               // eslint-disable-next-line @next/next/no-img-element -- situs statis; foto sudah dikecilkan manual
               <img
                 src={profil.foto}
+                srcSet={besar ? `${profil.foto} 512w, /foto-diri-800.webp 800w` : undefined}
+                sizes={besar ? "(min-width: 768px) 27rem, 18rem" : undefined}
                 alt={`Foto ${profil.nama}`}
                 width={512}
                 height={640}

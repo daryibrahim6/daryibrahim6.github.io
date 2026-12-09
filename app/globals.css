@@ -50,11 +50,12 @@
   --pekat-selotip: 34%;
 }
 
-/* Titik henti "lebar" (1360px): lembar 72rem ditambah ruang post-it 7,5rem di kedua sisi. Didaftarkan di tema supaya
-   urutannya dijamin sesudah sm/md/lg/xl; varian bebas min-[1360px] kalah urutan dari sm:flex sehingga menu atas
-   dan post-it tampil bersamaan di 1440px (temuan foto 9 Des). */
+/* Titik henti "lebar" (1280px): mulai di sini menu atas diganti tab indeks di tepi kanan lembar. Didaftarkan di tema
+   supaya urutannya dijamin sesudah sm/md/lg/xl; varian bebas min-[...] kalah urutan dari sm:flex sehingga menu atas
+   dan menu tepi tampil bersamaan (temuan foto 9 Des). Pratinjau 10 Des: dari 1360px ke 1280px karena tab indeks
+   hanya butuh 2,75rem di tiap sisi, bukan 7,5rem seperti post-it. */
 @theme {
-  --breakpoint-lebar: 85rem;
+  --breakpoint-lebar: 80rem;
 }
 
 @theme inline {
@@ -95,6 +96,19 @@ html {
 body {
   background: var(--meja);
   color: var(--teks);
+}
+
+/* Lebar lembar (pratinjau 10 Des, keluhan Dary "terlalu sempit ke tengah"): sampai 90rem (1440px), dulu 72rem.
+   Mulai titik henti lebar disisakan 3,25rem di tiap sisi untuk tab indeks. Bilah atas memakai lebar yang sama supaya
+   logo dan tombol tema sejajar dengan tepi lembar. */
+.lebar-lembar {
+  max-width: 90rem;
+}
+
+@media (min-width: 80rem) {
+  .lebar-lembar {
+    max-width: min(90rem, calc(100vw - 6.5rem));
+  }
 }
 
 /* Kelas benda di bawah ini masuk layer components supaya kelas utilitas Tailwind (misalnya warna teks) tetap bisa
@@ -274,25 +288,102 @@ body {
   border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
 }
 
-/* Penanda halaman post-it di tepi kanan lembar. Bagian kiri bening seperti post-it flag plastik.
-   Penanda bab yang sedang dibaca (aria-current) keluar penuh. */
-.bendera {
+/* Tab indeks di tepi kanan lembar (pratinjau 10 Des, katalog CY-04): satu keluarga warna tinta, tulisan tegak seperti
+   pembatas buku. Tab bab yang sedang dibaca (aria-current) menonjol paling jauh dan berwarna tinta penuh. Posisi kiri
+   wadah = tengah layar ditambah setengah lebar lembar (.lebar-lembar), jadi tab selalu menempel di tepi kertas. */
+.tab-wadah {
+  left: calc(50% + min(45rem, 50vw - 3.25rem));
+}
+
+.tab-indeks {
   display: block;
-  width: 7.5rem;
-  padding: 0.45rem 0.7rem 0.45rem 1.6rem;
-  font-size: 0.85rem;
-  font-weight: 600;
+  writing-mode: vertical-rl;
+  width: 2rem;
+  padding: 0.9rem 0 0.9rem 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   color: #1f1d1a;
-  border-radius: 0 4px 4px 0;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--warna) 35%, transparent) 0 1rem, var(--warna) 1rem);
-  transform: translateX(-1rem);
+  background: var(--warna);
+  border-radius: 0 7px 7px 0;
+  box-shadow: 2px 3px 7px -4px rgb(40 30 20 / 0.45);
+  transition:
+    width 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.tab-indeks:hover,
+.tab-indeks:focus-visible {
+  width: 2.4rem;
+}
+
+.tab-indeks[aria-current] {
+  width: 2.75rem;
+  background: var(--pulpen);
+  color: var(--latar);
+}
+
+[data-theme="dark"] .tab-indeks:not([aria-current]) {
+  background: color-mix(in srgb, var(--warna) 16%, var(--kartu));
+  color: var(--teks);
+}
+
+/* Polaroid besar di hero: selotip ikut lebih lebar supaya terbaca sebagai benda (kritik B7). */
+.polaroid-besar .selotip {
+  width: 9.5rem;
+  height: 2.2rem;
+}
+
+/* Tombol perangko (katalog DA-09): kertas kuning bertepi bergerigi dan garis putus-putus di dalam. Gerigi dibuat
+   dengan mask di ::before, bukan di tombolnya, supaya garis fokus keyboard tidak ikut terpotong. Teks gelap di atas
+   kuning 14:1 di kedua tema. */
+.perangko {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85rem 1.4rem;
+  color: #1f1d1a;
+  transform: rotate(-1.5deg);
   transition: transform 0.2s ease;
 }
 
-.bendera:hover,
-.bendera:focus-visible,
-.bendera[aria-current] {
-  transform: translateX(0);
+.perangko::before,
+.perangko::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.perangko::before {
+  inset: 0;
+  background: #ffe45e;
+  filter: drop-shadow(0 4px 6px rgb(40 30 20 / 0.25));
+  -webkit-mask:
+    radial-gradient(circle, #0000 4px, #000 4.5px) -6px -6px / 12px 12px round,
+    linear-gradient(#000 0 0) 4.5px 4.5px / calc(100% - 9px) calc(100% - 9px) no-repeat;
+  mask:
+    radial-gradient(circle, #0000 4px, #000 4.5px) -6px -6px / 12px 12px round,
+    linear-gradient(#000 0 0) 4.5px 4.5px / calc(100% - 9px) calc(100% - 9px) no-repeat;
+}
+
+.perangko::after {
+  inset: 8px;
+  border: 1.5px dashed rgb(39 71 166 / 0.55);
+  border-radius: 2px;
+}
+
+.perangko:hover,
+.perangko:focus-visible {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+/* Nama besar yang menimpa foto (katalog JB-02): garis tepi warna kertas di belakang huruf, seperti huruf yang
+   digunting lalu ditempel, supaya huruf tetap terbaca di atas foto pada tema terang maupun gelap. */
+.nama-tempel {
+  -webkit-text-stroke: 0.09em var(--latar);
+  paint-order: stroke fill;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -304,7 +395,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .polaroid,
   .balikan,
-  .bendera {
+  .tab-indeks,
+  .perangko {
     transition: none;
   }
   .polaroid:hover,
