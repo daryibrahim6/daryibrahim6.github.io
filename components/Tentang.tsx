@@ -1,44 +1,48 @@
 import { profil, tentang } from "@/data/profil";
 import { Bagian } from "./Bagian";
 
-// "Tentang saya" ditampilkan seperti berkas README.md.
+// "Tentang saya" sebagai halaman catatan: label tulisan tangan di kiri, isi di kanan.
+const baris = "grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-8";
+
 export function Tentang() {
   return (
     <Bagian id="tentang" perintah="cat README.md" judul="Tentang saya">
-      <article className="border-garis bg-kartu overflow-hidden rounded-2xl border">
-        <div className="border-garis text-redup border-b px-5 py-2.5 font-mono text-xs">README.md</div>
-        <div className="space-y-6 px-5 py-6 leading-relaxed sm:px-8">
-          <div>
-            <h3 className="font-mono text-sm font-semibold"># Latar</h3>
+      <div className="max-w-3xl space-y-8 leading-relaxed">
+        <div className={baris}>
+          <h3 className="tangan text-2xl">Latar</h3>
+          <div className="space-y-2">
             {tentang.latar.map((p) => (
-              <p key={p} className="text-redup mt-2">
+              <p key={p} className="text-redup">
                 {p}
               </p>
             ))}
           </div>
-          <div>
-            <h3 className="font-mono text-sm font-semibold"># Kenapa programming</h3>
-            <p className="text-redup mt-2">{tentang.kenapaProgramming}</p>
-          </div>
-          <div>
-            <h3 className="font-mono text-sm font-semibold"># Minat</h3>
-            <ul className="mt-2 flex flex-wrap gap-2">
-              {tentang.minat.map((m) => (
-                <li key={m} className="border-garis rounded-full border px-3 py-1 text-sm">
-                  {m}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="font-mono text-sm font-semibold"># Magang</h3>
-            <p className="text-redup mt-2">
-              {profil.peran} di {profil.perusahaan}, {profil.periodeMagang}, untuk Program Magang Industri{" "}
-              {profil.prodi}, {profil.kampus}.
-            </p>
-          </div>
         </div>
-      </article>
+        <div className={baris}>
+          <h3 className="tangan text-2xl">Kenapa programming</h3>
+          <p className="text-redup">{tentang.kenapaProgramming}</p>
+        </div>
+        <div className={baris}>
+          <h3 className="tangan text-2xl">Minat</h3>
+          <ul className="text-redup space-y-1">
+            {tentang.minat.map((m) => (
+              <li key={m} className="flex gap-2">
+                <span aria-hidden="true" className="tangan text-lg">
+                  -
+                </span>
+                {m}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className={baris}>
+          <h3 className="tangan text-2xl">Magang</h3>
+          <p className="text-redup">
+            {profil.peran} di {profil.perusahaan}, {profil.periodeMagang}, untuk Program Magang Industri {profil.prodi},{" "}
+            {profil.kampus}.
+          </p>
+        </div>
+      </div>
     </Bagian>
   );
 }

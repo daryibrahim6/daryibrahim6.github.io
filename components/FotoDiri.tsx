@@ -1,11 +1,12 @@
 import { profil } from "@/data/profil";
 
-// Foto diri dibingkai seperti avatar commit dengan label "HEAD -> dary". Saat kursor diarahkan, foto berubah dari
-// hitam putih ke berwarna dan labelnya menampilkan perintah git show. Selama foto belum ada, tampil inisial.
+// Foto diri sebagai polaroid yang ditempel selotip di halaman. Saat disentuh kursor, polaroid jadi lurus dan foto
+// berubah dari hitam putih ke berwarna. Selama foto belum ada, tampil inisial.
 export function FotoDiri() {
   return (
-    <figure className="group relative mx-auto w-56 sm:w-64">
-      <div className="border-garis bg-kartu relative aspect-[4/5] overflow-hidden rounded-2xl border shadow-sm">
+    <figure className="polaroid group relative mx-auto w-56 sm:w-64">
+      <span aria-hidden="true" className="selotip -top-3 left-1/2 -translate-x-1/2 rotate-[-4deg]" />
+      <div className="relative aspect-[4/5] overflow-hidden bg-neutral-200">
         {profil.foto ? (
           // eslint-disable-next-line @next/next/no-img-element -- situs statis; foto sudah dikecilkan manual
           <img
@@ -21,16 +22,14 @@ export function FotoDiri() {
           <div
             role="img"
             aria-label={`Inisial ${profil.nama}`}
-            className="text-redup flex h-full w-full items-center justify-center font-mono text-5xl font-bold"
+            className="flex h-full w-full items-center justify-center text-5xl font-bold text-neutral-500"
           >
             DIA
           </div>
         )}
       </div>
-      <figcaption className="border-garis bg-kartu absolute -bottom-4 left-1/2 -translate-x-1/2 rounded-full border px-3 py-1 font-mono text-xs whitespace-nowrap shadow-sm">
-        <span className="text-hash">HEAD</span> <span aria-hidden="true">-&gt;</span>
-        <span className="sr-only">menunjuk ke</span> <span className="text-aksen">dary</span>
-        <span className="text-redup hidden group-hover:inline"> · magang selesai</span>
+      <figcaption className="absolute right-0 bottom-2 left-0 text-center font-[family-name:var(--font-tangan)] text-xl text-[#2747a6]">
+        Dary, 2026
       </figcaption>
     </figure>
   );

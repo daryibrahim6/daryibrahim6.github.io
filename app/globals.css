@@ -4,34 +4,47 @@
    jadi tidak ada kedipan tema saat dimuat. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Warna diambil dari kebiasaan tampilan git: kuning untuk hash, hijau untuk baris tambah, merah untuk baris hapus.
-   Semua pasangan teks dan latar sudah dicek kontrasnya minimal 4,5:1 (WCAG AA). */
+/* Konsep "buku catatan magang" (desain ulang 9 Des 2026, arah pilihan Dary): warna diambil dari benda di meja kerja,
+   bukan dari palet template. Meja batu hangat, kertas dot grid, tinta pulpen biru, stabilo kuning, selotip kertas.
+   Hijau dan merah tetap dipakai untuk baris tambah dan hapus di bagian skill.
+   Semua pasangan teks dan latar dicek kontrasnya minimal 4,5:1 (WCAG AA). */
 :root {
-  --latar: #fbfaf7;
+  --meja: #d8d2c6;
+  --latar: #fffefb;
   --kartu: #ffffff;
-  --teks: #1c1b19;
-  --redup: #5b574f;
-  --garis: #e2ddd3;
+  --teks: #1f1d1a;
+  --redup: #57534b;
+  --garis: #e4ded3;
+  --titik: #d9d3c8;
+  --pulpen: #2747a6;
+  --stabilo: #ffe45e;
+  --selotip: rgb(221 203 168 / 0.82);
   --hash: #8a5a00;
   --tambah: #17733a;
   --tambah-latar: #e6f4ea;
   --hapus: #c4232e;
   --hapus-latar: #fdeceb;
-  --aksen: #0b6e66;
+  --aksen: #2747a6;
 }
 
+/* Malam: buku yang sama di bawah lampu meja. */
 [data-theme="dark"] {
-  --latar: #0d1117;
-  --kartu: #161b22;
-  --teks: #e6edf3;
-  --redup: #9ba3ad;
-  --garis: #30363d;
+  --meja: #121418;
+  --latar: #1d2026;
+  --kartu: #23272e;
+  --teks: #ebe7df;
+  --redup: #a7a196;
+  --garis: #343941;
+  --titik: #2f343c;
+  --pulpen: #9db7ff;
+  --stabilo: rgb(255 214 64 / 0.32);
+  --selotip: rgb(168 150 116 / 0.55);
   --hash: #e3b341;
   --tambah: #3fb950;
   --tambah-latar: #12261b;
   --hapus: #ff7b72;
   --hapus-latar: #2d1416;
-  --aksen: #5fd4c6;
+  --aksen: #9db7ff;
 }
 
 @theme inline {
@@ -46,8 +59,11 @@
   --color-hapus: var(--hapus);
   --color-hapus-latar: var(--hapus-latar);
   --color-aksen: var(--aksen);
+  --color-meja: var(--meja);
+  --color-pulpen: var(--pulpen);
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-tangan: var(--font-kalam), "Segoe Print", cursive;
 }
 
 html {
@@ -60,8 +76,136 @@ html {
 }
 
 body {
-  background: var(--latar);
+  background: var(--meja);
   color: var(--teks);
+}
+
+/* ---------- Benda di meja ---------- */
+
+/* Selembar kertas dot grid di atas meja. Titik dari CSS, tanpa gambar, jadi tidak menambah berat halaman. */
+.kertas {
+  background-color: var(--latar);
+  background-image: radial-gradient(var(--titik) 1.1px, transparent 1.4px);
+  background-size: 22px 22px;
+  background-position: 11px 11px;
+  border-radius: 6px;
+  box-shadow:
+    0 1px 2px rgb(40 30 20 / 0.08),
+    0 12px 32px -12px rgb(40 30 20 / 0.28);
+}
+
+/* Catatan tulisan tangan dengan tinta pulpen biru. Ukuran minimal 1.2rem supaya tetap mudah dibaca. */
+.tangan {
+  font-family: var(--font-tangan);
+  color: var(--pulpen);
+  line-height: 1.25;
+}
+
+/* Garis bawah judul seperti coretan pulpen: bentuknya dari SVG, warnanya dari token (ikut tema gelap). */
+.coret {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.35em;
+}
+
+.coret::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  bottom: 0;
+  width: 104%;
+  height: 0.32em;
+  background: var(--pulpen);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 40 3, 80 4, 120 6 S 180 9, 198 4' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat center / 100% 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 40 3, 80 4, 120 6 S 180 9, 198 4' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat center / 100% 100%;
+}
+
+/* Stabilo: keadaan bawaan sudah tersorot penuh; sapuan hanya diputar bila pengguna tidak memilih gerak dikurangi. */
+.stabilo {
+  color: inherit;
+  background-color: transparent;
+  background-image: linear-gradient(var(--stabilo), var(--stabilo));
+  background-repeat: no-repeat;
+  background-size: 100% 62%;
+  background-position: 0 85%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  /* Sorotan pas di kata: tanpa lebihan supaya spasi sebelumnya dan tanda baca sesudahnya tetap terlihat wajar. */
+  padding: 0;
+}
+
+@keyframes sapu {
+  from {
+    background-size: 0% 62%;
+  }
+}
+
+/* Polaroid: miring sedikit, jadi lurus dan berwarna saat disentuh. */
+.polaroid {
+  background: #fdfdfb;
+  padding: 0.6rem 0.6rem 2.6rem;
+  border-radius: 2px;
+  box-shadow:
+    0 1px 2px rgb(40 30 20 / 0.12),
+    0 14px 28px -10px rgb(40 30 20 / 0.35);
+  transform: rotate(-3deg);
+  transition: transform 0.35s ease;
+}
+
+.polaroid:hover,
+.polaroid:focus-within {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+[data-theme="dark"] .polaroid {
+  background: #e9e6df;
+}
+
+/* Selotip kertas dengan ujung sobek. */
+.selotip {
+  position: absolute;
+  width: 6.5rem;
+  height: 1.7rem;
+  background: var(--selotip);
+  clip-path: polygon(3% 0, 97% 4%, 100% 30%, 97% 52%, 100% 78%, 96% 100%, 4% 96%, 0 72%, 3% 50%, 0 24%);
+}
+
+/* Penanda halaman post-it di tepi kanan kertas. Bagian kiri bening seperti post-it flag plastik. */
+.bendera {
+  display: block;
+  width: 7.5rem;
+  padding: 0.45rem 0.7rem 0.45rem 1.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1f1d1a;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--warna) 35%, transparent) 0 1rem, var(--warna) 1rem);
+  transform: translateX(-1rem);
+  transition: transform 0.2s ease;
+}
+
+.bendera:hover,
+.bendera:focus-visible {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stabilo {
+    animation: sapu 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) 0.5s both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid,
+  .bendera {
+    transition: none;
+  }
+  .polaroid:hover,
+  .polaroid:focus-within {
+    transform: rotate(-3deg);
+  }
 }
 
 /* Fokus keyboard selalu terlihat. */

@@ -35,13 +35,13 @@ export function TemaToggle() {
   }
 
   // Teks tombol menyebut aksinya ("mode gelap" = pindah ke gelap), jadi tidak memakai aria-pressed sekaligus.
-  const aksi = tema === null ? "tema" : tema === "dark" ? "mode terang" : "mode gelap";
+  const aksi = tema === null ? "Tema" : tema === "dark" ? "Mode terang" : "Mode gelap";
   return (
     <button
       type="button"
       onClick={ganti}
-      aria-label={tema === null ? "Ganti tema" : `Ganti ke ${aksi}`}
-      className="border-garis hover:border-aksen rounded-md border px-2.5 py-1.5 font-mono text-xs transition-colors"
+      aria-label={tema === null ? "Ganti tema" : `Ganti ke ${aksi.toLowerCase()}`}
+      className="border-teks/20 hover:border-pulpen hover:text-pulpen rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors"
     >
       {aksi}
     </button>

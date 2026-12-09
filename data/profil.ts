@@ -6,6 +6,8 @@ export const profil = {
   peran: "Fullstack Developer Intern",
   kalimatSatu:
     "Senang mengurai masalah rumit jadi langkah kecil, lalu membuktikan setiap langkahnya dengan test.",
+  // Potongan kalimatSatu yang diberi stabilo di Hero. Harus persis bagian dari kalimatSatu; bila tidak, tanpa stabilo.
+  sorot: "membuktikan setiap langkahnya dengan test",
   kampus: "Politeknik Negeri Indramayu",
   prodi: "D4 Sistem Informasi Kota Cerdas",
   perusahaan: "PT BeOne Optima Solusi",
