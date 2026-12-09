@@ -1,3 +1,4 @@
+import { profil } from "@/data/profil";
 import { TemaToggle } from "./TemaToggle";
 
 // Satu daftar bagian untuk tiga pemakai: bilah atas (layar kecil dan sedang), tab indeks di tepi lembar (layar lebar),
@@ -25,15 +26,22 @@ export function Navigasi() {
               <a
                 href={t.href}
                 data-penanda=""
-                className="hover:text-teks aria-[current]:text-teks decoration-2 underline-offset-[6px] transition-colors aria-[current]:underline"
-                style={{ textDecorationColor: t.warna }}
+                className="hover:text-teks aria-[current]:text-teks decoration-pulpen decoration-2 underline-offset-[6px] transition-colors aria-[current]:underline"
               >
                 {t.label}
               </a>
             </li>
           ))}
         </ul>
-        <div className="ml-auto sm:ml-0 lebar:ml-auto">
+        {/* Email selalu terlihat di bilah atas (pratinjau 10 Des, katalog HM-08): perekrut bisa menghubungi dari bagian
+            mana pun tanpa menggulir ke Kontak. */}
+        <a
+          href={`mailto:${profil.kontak.email}`}
+          className="border-teks/20 hover:border-pulpen hover:text-pulpen ml-auto hidden rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors sm:ml-0 sm:inline-flex lebar:ml-auto"
+        >
+          Kirim email
+        </a>
+        <div className="ml-auto sm:ml-0">
           <TemaToggle />
         </div>
       </nav>

@@ -131,6 +131,22 @@ body {
     0 12px 32px -12px rgb(40 30 20 / 0.28);
 }
 
+/* Kertas kotak-kotak (katalog CY-07) untuk bagian Skill: seperti lembar hitungan, membedakan bagian tanpa warna baru.
+   Garis tinta sangat tipis supaya teks di atasnya tetap kontras. */
+.kertas-kotak {
+  background-image:
+    linear-gradient(rgb(39 71 166 / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(39 71 166 / 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+[data-theme="dark"] .kertas-kotak {
+  background-image:
+    linear-gradient(rgb(157 183 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(157 183 255 / 0.07) 1px, transparent 1px);
+}
+
 /* Sampul belakang: lembar terakhir, karton gelap tanpa titik. Di ujung halaman sampul mengisi seluruh layar di bawah
    bilah atas: tinggi layar dikurangi bilah dan jarak bawah halaman (pb-6 = 1.5rem di app/page.tsx). Kalau dibuat
    100svh penuh, tepi atasnya naik ke belakang bilah dan judul "Kontak" terpotong (PORTO-OPEN-01). */

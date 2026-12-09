@@ -10,6 +10,7 @@ export function Skill() {
   return (
     <Bagian
       id="skill"
+      kertas="kotak"
       judul="Skill sebelum lawan sesudah"
       pengantar="Kolom kiri diambil dari portfolio saya Februari 2026, sebelum magang. Yang dicoret sudah saya tulis ulang sesudah magang, bukan berarti dilupakan."
     >
