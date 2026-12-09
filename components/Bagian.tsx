@@ -7,16 +7,19 @@ export function Bagian({
   judul,
   pengantar,
   children,
+  sesudah,
 }: {
   id: string;
   judul: string;
   pengantar?: React.ReactNode;
   children: React.ReactNode;
+  // Isi yang boleh selebar lembar (di luar batas lebar teks), misalnya bab menyamping di Perjalanan.
+  sesudah?: React.ReactNode;
 }) {
   const warna = tautan.find((t) => t.href === `#${id}`)?.warna ?? "#ffe45e";
   return (
     <section id={id} aria-labelledby={`${id}-judul`} className="lembar px-5 py-14 sm:px-10 sm:py-20">
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-[72rem]">
         <h2 id={`${id}-judul`} className="text-3xl font-extrabold tracking-tight sm:text-5xl">
           <span className="selotip-judul" style={{ "--warna": warna } as React.CSSProperties}>
             {judul}
@@ -25,6 +28,7 @@ export function Bagian({
         {pengantar && <p className="text-redup mt-6 max-w-3xl text-lg leading-relaxed">{pengantar}</p>}
         <div className="mt-10">{children}</div>
       </div>
+      {sesudah}
     </section>
   );
 }
