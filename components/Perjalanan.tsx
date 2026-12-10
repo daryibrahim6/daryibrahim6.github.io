@@ -1,17 +1,18 @@
 import { bab } from "@/data/bab";
 import { Bagian } from "./Bagian";
-import { GeserFokus } from "./GeserFokus";
+import { KontrolGeser } from "./KontrolGeser";
 
 // Perjalanan magang sebagai jurnal 6 bab (Juli sampai Desember). Garis tinta di kiri terisi saat halaman digulir dan
 // titik bab menyala saat bab itu sampai di tengah layar (CSS scroll-driven animation di globals.css, tanpa
 // JavaScript). Pelajaran dari kegagalan ditempel sebagai catatan tempel di samping bab (brief mentor: ceritakan juga
 // kegagalannya). Catatan per minggu ada di <details>, jadi bisa dibuka dengan keyboard tanpa JavaScript.
 //
-// Pratinjau 10 Des (katalog JB-05, permintaan Dary "scroll horizontal seperti jeremiebouchard.com"): di layar 1024px
-// ke atas, bila browser mendukung scroll-driven animation dan pengguna tidak memilih gerak dikurangi, keenam bab
-// menjadi halaman yang bergeser ke kiri saat halaman digulir ke bawah, seperti membalik buku (CSS .geser-* di
-// globals.css). Urutan HTML tetap urutan bab, jadi keyboard dan pembaca layar membaca berurutan; GeserFokus menggulir
-// halaman ke bab yang sedang difokus. Di HP dan browser lain tampil sebagai jalur vertikal seperti sebelumnya.
+// Bab menyamping (katalog JB-05, permintaan Dary "scroll horizontal seperti jeremiebouchard.com"). Pratinjau 10 Des
+// membajak gulir (bab bergeser saat halaman digulir ke bawah) dan terasa patah; pilihan Dary 10 Des malam: "geser
+// manual, gulir normal". Di layar 1024px ke atas keenam bab berjajar dalam satu baris scroll-snap yang digeser sendiri
+// (usap touchpad, Shift + roda, tombol dan titik di KontrolGeser, panah keyboard saat baris difokus); gulir halaman ke
+// bawah tidak pernah ditahan. Urutan HTML tetap urutan bab untuk keyboard dan pembaca layar. Di HP tampil sebagai
+// jalur vertikal seperti sebelumnya.
 
 const baris = [
   { kunci: "tantangan", label: "Tantangan" },
@@ -27,8 +28,9 @@ export function Perjalanan() {
       pengantar="Enam bulan, enam bab. Tiap bab berisi tantangan terbesar bulan itu, keputusan yang saya ambil, dan hasilnya. Kegagalan dan pelajarannya ditempel di samping; catatan per minggu bisa dibuka di tiap bab."
       sesudah={
         <>
-          <div className="geser-luar" style={{ "--jumlah": bab.length } as React.CSSProperties}>
-            <div className="geser-bingkai mx-auto max-w-[72rem]">
+          <div className="geser-luar mx-auto max-w-[72rem]">
+            <KontrolGeser jumlah={bab.length} label={bab.map((b) => b.bulan)} />
+            <div id="bab-geser" role="region" aria-label="Enam bab perjalanan magang" className="geser-bingkai">
               <div className="relative">
                 <span aria-hidden="true" className="geser-garis bg-garis absolute top-4 bottom-4 left-[7px] w-0.5 rounded-full" />
                 <span
@@ -101,11 +103,10 @@ export function Perjalanan() {
             </div>
           </div>
           <p className="tangan mx-auto mt-10 max-w-[72rem] pl-10 text-2xl sm:pl-14">12 Desember 2026: magang selesai.</p>
-          <GeserFokus />
         </>
       }
     >
-      <p className="geser-petunjuk tangan hidden text-xl">gulir terus ke bawah, halaman bab bergeser ke kiri</p>
+      {null}
     </Bagian>
   );
 }
