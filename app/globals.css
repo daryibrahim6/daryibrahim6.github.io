@@ -282,6 +282,15 @@ body {
   clip-path: polygon(3% 0, 97% 4%, 100% 30%, 97% 52%, 100% 78%, 96% 100%, 4% 96%, 0 72%, 3% 50%, 0 24%);
 }
 
+/* Kartu ringkas di Tentang: kertas putih polos bertempel selotip, bayangan sama dengan kartu bab Perjalanan. */
+.kartu-ringkas {
+  background: var(--kartu);
+  border-radius: 6px;
+  box-shadow:
+    0 1px 2px rgb(40 30 20 / 0.1),
+    0 18px 36px -18px rgb(40 30 20 / 0.4);
+}
+
 /* Catatan tempel (post-it) untuk pelajaran dari kegagalan. */
 .catatan-tempel {
   background: var(--tempel);
