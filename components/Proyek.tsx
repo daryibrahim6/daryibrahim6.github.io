@@ -2,10 +2,12 @@ import { proyek } from "@/data/proyek";
 import { Bagian, Baris } from "./Bagian";
 
 // Proyek magang sebagai satu studi kasus: masalah, peran, alat, cara kerja, hasil (urutan brief mentor).
-// Tanpa foto layar sistem kantor (aturan brief): alurnya digambar ulang sebagai sketsa garis tangan dengan HTML dan CSS.
+// 11 Des (pilihan Dary): dua foto layar berdata uji fiktif ditempel seperti cetakan foto di kertas, lalu sketsa alur
+// garis tangan. Brief mentor membolehkan "demo data dummy"; panel admin tetap tidak ditampilkan.
 export function Proyek() {
   return (
     <Bagian id="proyek" judul={`Proyek magang: ${proyek.nama}`} pengantar={proyek.ringkas}>
+      <FotoLayar />
       <Sketsa />
 
       <div className="mt-16 max-w-4xl space-y-10 leading-relaxed">
@@ -82,10 +84,11 @@ export function Proyek() {
 // di bawahnya tersusun ke bawah supaya tidak ada panah yang menggantung di ujung baris.
 function Sketsa() {
   return (
-    <figure className="max-w-5xl">
-      <ol aria-label="Alur utama klien" className="flex flex-col items-start gap-1 lg:flex-row lg:items-center">
+    <figure className="mt-16 max-w-5xl">
+      {/* Mendatar mulai 1280px: di 1024 lima langkah tidak muat di dalam jilid dan halaman bergeser 20px (11 Des). */}
+      <ol aria-label="Alur utama klien" className="flex flex-col items-start gap-1 xl:flex-row xl:items-center">
         {proyek.alur.map((langkah, i) => (
-          <li key={langkah} className="flex flex-col items-start gap-1 lg:flex-row lg:items-center">
+          <li key={langkah} className="flex flex-col items-start gap-1 xl:flex-row xl:items-center">
             <span
               className={`sketsa tangan bg-latar px-3.5 py-2 text-lg whitespace-nowrap ${i % 2 ? "sketsa-2 -rotate-1" : "rotate-1"}`}
             >
@@ -95,8 +98,41 @@ function Sketsa() {
           </li>
         ))}
       </ol>
-      <figcaption className="tangan mt-5 text-lg">
-        sketsa alur klien, digambar ulang sendiri; foto layar aplikasi kantor sengaja tidak ditampilkan
+      <figcaption className="tangan mt-5 text-lg">sketsa alur klien, digambar ulang sendiri</figcaption>
+    </figure>
+  );
+}
+
+// Dua cetakan foto layar bertempel selotip, sedikit miring seperti ditempel tangan; yang kedua turun sedikit di layar
+// lebar supaya terasa ditempel, bukan grid kartu. Gambar 640 px untuk HP, 1200 px untuk layar lebar.
+function FotoLayar() {
+  return (
+    <figure className="max-w-5xl">
+      <ul className="grid gap-10 md:grid-cols-2 md:gap-8">
+        {proyek.foto.map((f, i) => (
+          <li key={f.src} className={i % 2 ? "md:mt-12" : ""}>
+            <div className={`cetak-layar relative ${i % 2 ? "rotate-[1.2deg]" : "rotate-[-1.4deg]"}`}>
+              <span aria-hidden="true" className="selotip -top-3 left-6 z-10 rotate-[-6deg]" />
+              <span aria-hidden="true" className="selotip -top-3 right-6 z-10 rotate-[5deg]" />
+              {/* eslint-disable-next-line @next/next/no-img-element -- situs statis; ukuran disiapkan manual (WebP) */}
+              <img
+                src={`${f.src}-1200.webp`}
+                srcSet={`${f.src}-640.webp 640w, ${f.src}-1200.webp 1200w`}
+                sizes="(min-width: 768px) 30rem, 92vw"
+                alt={f.alt}
+                width={1200}
+                height={750}
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-full rounded-[3px]"
+              />
+            </div>
+            <p className="tangan mt-4 text-lg">{f.ket}</p>
+          </li>
+        ))}
+      </ul>
+      <figcaption className="text-redup mt-6 text-sm">
+        Foto layar dari server uji lokal. Semua nama, jadwal, dan angka di dalamnya adalah data uji fiktif.
       </figcaption>
     </figure>
   );
@@ -107,7 +143,7 @@ function Panah() {
     <svg
       aria-hidden="true"
       viewBox="0 0 48 20"
-      className="text-pulpen ml-6 h-5 w-10 shrink-0 rotate-90 lg:mx-1 lg:ml-1 lg:rotate-0"
+      className="text-pulpen ml-6 h-5 w-10 shrink-0 rotate-90 xl:mx-1 xl:ml-1 xl:rotate-0"
       fill="none"
       stroke="currentColor"
       strokeWidth="2"

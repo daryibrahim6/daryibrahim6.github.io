@@ -32,12 +32,14 @@ export const viewport: Viewport = {
 
 // Dijalankan sebelum halaman digambar: pakai tema pilihan terakhir, kalau belum ada ikuti tema perangkat.
 const skripTema = `try{var t=localStorage.getItem("tema");if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}`;
+// Sampul pembuka (components/SampulBuka.tsx) hanya diputar sekali per sesi tab: kunjungan berikutnya langsung ke isi.
+const skripSampul = `try{if(sessionStorage.getItem("sampul")){document.documentElement.dataset.sampul="lewat"}else{sessionStorage.setItem("sampul","1")}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" className={`${jakarta.variable} ${kalam.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: skripTema }} />
+        <script dangerouslySetInnerHTML={{ __html: skripTema + skripSampul }} />
       </head>
       <body className="font-sans antialiased">
         <a
