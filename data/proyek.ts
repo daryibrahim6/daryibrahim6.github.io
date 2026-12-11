@@ -8,7 +8,10 @@
 
 export const proyek = {
   nama: "KonsulExpert",
-  ringkas: "Marketplace konsultasi online: klien mencari ahli, memilih jadwal, membayar, lalu bertemu lewat video call.",
+  // 11 Des (izin mentor menyebut nama "sewajarnya"): disebut sebagai produk perusahaan yang ikut dikembangkan, bukan
+  // produk milik sendiri; tanpa alamat server, data asli, kode sumber, atau detail keamanan.
+  ringkas:
+    "Marketplace konsultasi online yang dikembangkan tim PT BeOne Optima Solusi, dan saya ikut membangunnya selama magang. Klien mencari ahli, memilih jadwal, membayar, lalu bertemu lewat video call.",
   // Satu masalah per peran pengguna; `siapa` ditampilkan sebagai label tulisan tangan.
   masalah: [
     {

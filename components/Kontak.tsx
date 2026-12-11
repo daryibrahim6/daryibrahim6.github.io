@@ -1,8 +1,9 @@
 import { profil } from "@/data/profil";
-import { tautan } from "./Navigasi";
 import { SalinEmail } from "./SalinEmail";
 
-const warna = tautan.find((t) => t.href === "#kontak")?.warna ?? "#d4c2ff";
+// Label "Kontak" di sampul gelap memakai kertas kraft yang sama dengan label nama di bilah atas (kritik P11, 11 Des):
+// selotip ungu muda di atas biru tua tampak seperti teks yang tidak sengaja terseleksi.
+const warna = "#f1e6cf";
 
 const lain = [
   { nama: "LinkedIn", href: profil.kontak.linkedin },
@@ -19,7 +20,7 @@ export function Kontak() {
       id="kontak"
       aria-labelledby="kontak-judul"
       className="lembar sampul flex flex-col px-5 pt-14 pb-8 sm:px-10 sm:pt-20"
-      style={{ "--pekat-selotip": "88%" } as React.CSSProperties}
+      style={{ "--pekat-selotip": "100%" } as React.CSSProperties}
     >
       {/* Tinggi minimum ada di .sampul (globals.css): di akhir halaman sampul belakang mengisi seluruh layar di bawah
           bilah atas, seperti buku yang ditutup. */}

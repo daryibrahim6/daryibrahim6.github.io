@@ -30,8 +30,9 @@ export function FotoDiri({ kelas = "", besar = false }: { kelas?: string; besar?
               // eslint-disable-next-line @next/next/no-img-element -- situs statis; foto sudah dikecilkan manual
               <img
                 src={profil.foto}
-                srcSet={besar ? `${profil.foto} 512w, /foto-diri-800.webp 800w` : undefined}
-                sizes={besar ? "(min-width: 768px) 27rem, 18rem" : undefined}
+                srcSet={besar ? `${profil.foto} 512w, /foto-diri-800.webp 800w, /foto-diri-1000.webp 1000w` : undefined}
+                // Lebar tampil: kolom foto hero paling lebar 29rem (1024px ke atas), w-80 di 640px, w-60 di HP (kritik P8, 11 Des).
+                sizes={besar ? "(min-width: 1024px) 29rem, (min-width: 640px) 20rem, 15rem" : undefined}
                 alt={`Foto ${profil.nama}`}
                 width={512}
                 height={640}
