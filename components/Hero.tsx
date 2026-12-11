@@ -26,14 +26,14 @@ function KalimatSatu() {
 // bidang besar di kolom kanan setinggi blok nama, dan nama melintas menimpa tepi kiri foto (ciri jeremiebouchard.com:
 // nama di atas video). Huruf nama diberi garis tepi warna kertas (.nama-tempel) supaya tetap terbaca di atas foto.
 // Nama tidak bisa diklik (pointer-events-none) supaya polaroid di bawahnya tetap bisa dibalik. Di HP foto turun ke
-// bawah nama. Catatan angka dibesarkan jadi tiga angka tulisan tangan (kritik B4).
+// bawah nama (di bawah 1024px sejak jilid binder 11 Des: di tablet 768 kolom teks tinggal 100px). Catatan angka dibesarkan jadi tiga angka tulisan tangan (kritik B4).
 export function Hero() {
   return (
     <section aria-labelledby="hero-judul" className="lembar overflow-hidden px-5 pt-10 pb-14 sm:px-10 sm:pt-14 sm:pb-16">
-      <div className="mx-auto grid max-w-[80rem] md:grid-cols-[minmax(0,1fr)_minmax(16rem,29rem)] md:gap-x-10 lg:gap-x-14">
+      <div className="mx-auto grid max-w-[80rem] lg:grid-cols-[minmax(0,1fr)_minmax(16rem,29rem)] lg:gap-x-10 xl:gap-x-14">
         <h1
           id="hero-judul"
-          className="nama-tempel pointer-events-none relative z-20 text-[clamp(3.6rem,12vw,12rem)] leading-[0.86] font-extrabold tracking-[-0.045em] md:col-start-1 md:row-start-1 md:mr-[-9rem] md:self-start md:pt-2 lg:mr-[-12rem]"
+          className="nama-tempel pointer-events-none relative z-20 text-[clamp(3.6rem,12vw,12rem)] leading-[0.86] font-extrabold tracking-[-0.045em] lg:col-start-1 lg:row-start-1 lg:mr-[-9rem] lg:self-start lg:pt-2 xl:mr-[-12rem]"
         >
           {profil.nama.split(" ").map((kata) => (
             <span key={kata} className="block">
@@ -44,10 +44,10 @@ export function Hero() {
 
         <FotoDiri
           besar
-          kelas="polaroid-besar z-10 mt-3 ml-auto mr-1 w-60 sm:w-72 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-2 md:mr-0 md:w-full md:self-start"
+          kelas="polaroid-besar z-10 mt-3 ml-auto mr-1 w-60 sm:w-80 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-2 lg:mr-0 lg:w-full lg:self-start"
         />
 
-        <div className="mt-10 md:col-start-1 md:row-start-2 md:mt-12 md:self-end">
+        <div className="mt-10 lg:col-start-1 lg:row-start-2 lg:mt-12 lg:self-end">
           <p className="max-w-xl text-lg font-semibold sm:text-xl">
             {profil.peran}
             <span className="text-redup font-normal">, magang di {profil.perusahaan}</span>
