@@ -1,5 +1,8 @@
 // Proyek magang. Aturan brief mentor: tanpa data internal, data klien, kode sumber, kredensial, atau foto layar
-// sistem kantor. Yang boleh: masalah, peran, stack, proses, pelajaran, dan hasil dalam angka.
+// sistem internal; yang boleh: masalah, peran, stack, proses, pelajaran, hasil dalam angka, "atau demo data dummy".
+// 11 Des 2026 (pilihan Dary): dua foto layar berdata uji fiktif ditampilkan, yaitu beranda publik dan dashboard klien.
+// Panel admin tidak ditampilkan (paling dekat ke "sistem internal"), begitu juga dashboard konsultan karena data ujinya
+// memakai nama tokoh publik sebagai nama klien.
 // Angka dicek 6 Des 2026 dari CHANGELOG dan keluaran test. Jumlah commit dan nomor versi tidak ditampilkan lagi
 // (9 Des 2026): angka kuantitas, bukan hasil, dan konsep git dibuang atas permintaan Dary.
 
@@ -46,6 +49,19 @@ export const proyek = {
     { angka: "4.700+", label: "unit test (Vitest)" },
     { angka: "1.000+", label: "skenario end-to-end (Playwright)" },
   ],
-  // Sketsa alur digambar sendiri dengan HTML dan CSS, bukan foto layar aplikasi (aturan brief mentor).
+  // Foto layar dari server uji lokal (data seed fiktif, tanpa email atau nomor asli), dikecilkan ke WebP 1200 dan 640 px.
+  foto: [
+    {
+      src: "/proyek/beranda",
+      alt: "Beranda KonsulExpert: judul Setiap masalah punya ahlinya, tombol Cari konsultan, dan kartu contoh konsultan dengan harga mulai Rp 250.000.",
+      ket: "beranda publik",
+    },
+    {
+      src: "/proyek/dashboard-klien",
+      alt: "Dashboard klien KonsulExpert: sapaan Selamat sore, Budi, pengingat pembayaran yang belum selesai, dan ringkasan booking, konsultasi selesai, tugas, serta saldo dompet.",
+      ket: "dashboard klien",
+    },
+  ],
+  // Sketsa alur digambar sendiri dengan HTML dan CSS (melengkapi dua foto layar di atas).
   alur: ["Cari konsultan", "Pilih paket dan jadwal", "Bayar", "Sesi video", "Laporan dan ulasan"],
 };

@@ -11,6 +11,8 @@ const lain = [
 
 // Lembar terakhir: sampul belakang buku yang gelap. Kalimat ajakan besar dengan foto kecil di dalam kalimat (ciri
 // penutup jeremiebouchard.com). Email jadi tombol utama; LinkedIn dan GitHub di bawahnya. Kaki halaman ada di sini.
+// 11 Des (keluhan Dary): foto pil lebar memotong dagu dan berwarna abu. Sekarang stiker bulat berwarna dari potongan
+// persegi khusus (foto-bulat.webp, kepala sampai dagu utuh), sedikit miring dengan tepi putih seperti stiker.
 export function Kontak() {
   return (
     <section
@@ -32,12 +34,12 @@ export function Kontak() {
           {profil.foto && (
             // eslint-disable-next-line @next/next/no-img-element -- situs statis; hiasan, foto yang sama dengan hero
             <img
-              src={profil.foto}
+              src="/foto-bulat.webp"
               alt=""
-              width={512}
-              height={640}
+              width={256}
+              height={256}
               loading="lazy"
-              className="inline-block h-[0.78em] w-[1.35em] rounded-full object-cover object-[50%_28%] align-[-0.06em] grayscale"
+              className="inline-block h-[0.8em] w-[0.8em] rotate-[-6deg] rounded-full border-[0.045em] border-[#fdfdfb] object-cover align-[-0.07em] shadow-[0_0.06em_0.18em_rgb(0_0_0/0.35)]"
             />
           )}{" "}
           ngobrol.
@@ -74,7 +76,8 @@ export function Kontak() {
         <footer className="text-sampul-redup mt-auto border-t border-white/15 pt-6 text-sm leading-relaxed">
           <p>
             Dibuat dengan Next.js dan Tailwind CSS, di-deploy ke GitHub Pages lewat GitHub Actions. Huruf Plus Jakarta Sans
-            dan Kalam (SIL Open Font License). Tidak memuat data, kode, atau foto layar sistem kantor.
+            dan Kalam (SIL Open Font License). Foto layar KonsulExpert memakai data uji fiktif; tidak memuat data asli,
+            kode sumber, atau kredensial kantor.
           </p>
         </footer>
       </div>

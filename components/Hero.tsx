@@ -44,7 +44,7 @@ export function Hero() {
 
         <FotoDiri
           besar
-          kelas="polaroid-besar z-10 mt-[-2.5rem] ml-auto mr-1 w-60 sm:w-72 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-2 md:mr-0 md:w-full"
+          kelas="polaroid-besar z-10 mt-3 ml-auto mr-1 w-60 sm:w-72 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-2 md:mr-0 md:w-full md:self-start"
         />
 
         <div className="mt-10 md:col-start-1 md:row-start-2 md:mt-12 md:self-end">
