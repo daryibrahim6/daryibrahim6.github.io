@@ -7,6 +7,18 @@ import { useEffect, useState } from "react";
 // sendiri lewat usap touchpad, Shift + roda mouse, tombol panah di sini, titik bab, atau tombol panah keyboard saat
 // baris difokus. Baris memakai scroll-snap bawaan browser (tanpa animasi buatan), jadi tetap mulus di laptop yang
 // sedang sibuk. Komponen ini hanya menambah tombol; tanpa JavaScript baris tetap bisa digeser.
+// Geser baris ke bab ke-i, kartu ditaruh di tengah bingkai.
+function geserKe(i: number) {
+  const bingkai = document.getElementById("bab-geser");
+  const kartu = bingkai?.querySelectorAll<HTMLElement>(".geser-jalur > li")[i];
+  if (!bingkai || !kartu) return;
+  const halus = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+  bingkai.scrollTo({
+    left: kartu.offsetLeft - (bingkai.clientWidth - kartu.offsetWidth) / 2,
+    behavior: halus ? "smooth" : "auto",
+  });
+}
+
 export function KontrolGeser({ jumlah, label }: { jumlah: number; label: string[] }) {
   const [aktif, setAktif] = useState(0);
   const [bisaGeser, setBisaGeser] = useState(false);
@@ -27,6 +39,15 @@ export function KontrolGeser({ jumlah, label }: { jumlah: number; label: string[
     cekLebar();
     window.addEventListener("resize", cekLebar);
 
+    // Home dan End saat baris bab difokus: ke bab pertama dan terakhir (kritik P13, 11 Des). Tanpa ini browser
+    // meneruskan End ke halaman sehingga seluruh halaman melompat ke Kontak.
+    const tombol = (e: KeyboardEvent) => {
+      if (e.target !== bingkai || (e.key !== "Home" && e.key !== "End")) return;
+      e.preventDefault();
+      geserKe(e.key === "Home" ? 0 : kartu.length - 1);
+    };
+    bingkai.addEventListener("keydown", tombol);
+
     const amati = new IntersectionObserver(
       (isi) => {
         for (const e of isi) {
@@ -38,20 +59,10 @@ export function KontrolGeser({ jumlah, label }: { jumlah: number; label: string[
     kartu.forEach((k) => amati.observe(k));
     return () => {
       window.removeEventListener("resize", cekLebar);
+      bingkai.removeEventListener("keydown", tombol);
       amati.disconnect();
     };
   }, []);
-
-  function ke(i: number) {
-    const bingkai = document.getElementById("bab-geser");
-    const kartu = bingkai?.querySelectorAll<HTMLElement>(".geser-jalur > li")[i];
-    if (!bingkai || !kartu) return;
-    const halus = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
-    bingkai.scrollTo({
-      left: kartu.offsetLeft - (bingkai.clientWidth - kartu.offsetWidth) / 2,
-      behavior: halus ? "smooth" : "auto",
-    });
-  }
 
   if (!bisaGeser) return null;
   return (
@@ -63,7 +74,7 @@ export function KontrolGeser({ jumlah, label }: { jumlah: number; label: string[
             <button
               key={l}
               type="button"
-              onClick={() => ke(i)}
+              onClick={() => geserKe(i)}
               aria-label={`Bab ${i + 1}: ${l}`}
               aria-current={i === aktif ? "step" : undefined}
               className="group grid h-8 w-6 place-items-center"
@@ -81,7 +92,7 @@ export function KontrolGeser({ jumlah, label }: { jumlah: number; label: string[
         </p>
         <button
           type="button"
-          onClick={() => ke(Math.max(0, aktif - 1))}
+          onClick={() => geserKe(Math.max(0, aktif - 1))}
           disabled={aktif === 0}
           aria-label="Bab sebelumnya"
           className="border-teks/25 hover:border-pulpen hover:text-pulpen grid h-10 w-10 place-items-center rounded-full border text-lg transition-colors disabled:opacity-35 disabled:hover:border-current"
@@ -90,7 +101,7 @@ export function KontrolGeser({ jumlah, label }: { jumlah: number; label: string[
         </button>
         <button
           type="button"
-          onClick={() => ke(Math.min(jumlah - 1, aktif + 1))}
+          onClick={() => geserKe(Math.min(jumlah - 1, aktif + 1))}
           disabled={aktif === jumlah - 1}
           aria-label="Bab berikutnya"
           className="border-teks/25 hover:border-pulpen hover:text-pulpen grid h-10 w-10 place-items-center rounded-full border text-lg transition-colors disabled:opacity-35 disabled:hover:border-current"

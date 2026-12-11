@@ -4,7 +4,7 @@ import { KontrolGeser } from "./KontrolGeser";
 
 // Perjalanan magang sebagai jurnal 6 bab (Juli sampai Desember). Garis tinta di kiri terisi saat halaman digulir dan
 // titik bab menyala saat bab itu sampai di tengah layar (CSS scroll-driven animation di globals.css, tanpa
-// JavaScript). Pelajaran dari kegagalan ditempel sebagai catatan tempel di samping bab (brief mentor: ceritakan juga
+// JavaScript). Pelajaran dari kegagalan diselipkan sebagai kartu indeks di samping bab (brief mentor: ceritakan juga
 // kegagalannya). Catatan per minggu ada di <details>, jadi bisa dibuka dengan keyboard tanpa JavaScript.
 //
 // Bab menyamping (katalog JB-05, permintaan Dary "scroll horizontal seperti jeremiebouchard.com"). Pratinjau 10 Des
@@ -88,7 +88,7 @@ export function Perjalanan() {
                             <div className="space-y-5 lg:pt-14">
                               {pelajaran.map((m) => (
                                 <div key={m.ke} className="catatan-tempel max-w-sm p-4">
-                                  <p className="tangan text-lg">pelajaran, minggu {m.ke}</p>
+                                  <p className="tangan kartu-judul text-lg">pelajaran, minggu {m.ke}</p>
                                   <p className="mt-1 text-sm leading-relaxed">{m.pelajaran}</p>
                                 </div>
                               ))}

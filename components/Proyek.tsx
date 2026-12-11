@@ -10,7 +10,12 @@ export function Proyek() {
       <FotoLayar />
       <Sketsa />
 
-      <div className="mt-16 max-w-4xl space-y-10 leading-relaxed">
+      {/* 11 Des (keluhan lama Dary "kanan kosong", kritik P3): di 1280px ke atas catatan dibagi dua kolom. Kiri:
+          masalah, peran, cara kerja. Kanan: alat dan hasil di kartu bergaris tepi (tidak menempel saat digulir, karena
+          lembarnya sendiri sudah menempel).
+          Di bawah 1280px kolom kanan turun ke bawah dengan urutan brief mentor tetap (alat sebelum hasil). */}
+      <div className="mt-16 grid gap-10 leading-relaxed xl:grid-cols-[minmax(0,1fr)_19rem] xl:gap-14">
+        <div className="space-y-10">
         <Baris label="Masalah">
           <dl className="space-y-3">
             {proyek.masalah.map((m) => (
@@ -35,17 +40,6 @@ export function Proyek() {
           </ul>
         </Baris>
 
-        <Baris label="Alat">
-          <dl className="space-y-1.5">
-            {proyek.stack.map((s) => (
-              <div key={s.grup} className="grid gap-x-4 sm:grid-cols-[9.5rem_minmax(0,1fr)]">
-                <dt className="font-semibold">{s.grup}</dt>
-                <dd className="text-redup">{s.isi.join(", ")}</dd>
-              </div>
-            ))}
-          </dl>
-        </Baris>
-
         <Baris label="Cara kerja">
           <ol className="space-y-4">
             {proyek.proses.map((p, i) => (
@@ -63,20 +57,44 @@ export function Proyek() {
             ))}
           </ol>
         </Baris>
+        </div>
 
-        <Baris label="Hasil">
-          <dl className="grid gap-6 sm:grid-cols-3">
-            {proyek.hasil.map((h) => (
-              // dt wajib sebelum dd dalam HTML; flex-col-reverse menaruh angka di atas secara visual.
-              <div key={h.label} className="flex flex-col-reverse">
-                <dt className="text-redup mt-1 text-sm leading-snug">{h.label}</dt>
-                <dd className="tangan text-5xl font-bold">{h.angka}</dd>
-              </div>
-            ))}
-          </dl>
-        </Baris>
+        <aside aria-label="Alat dan hasil" className="kartu-samping space-y-10 xl:self-start">
+          <BarisSamping label="Alat">
+            <dl className="space-y-1.5">
+              {proyek.stack.map((s) => (
+                <div key={s.grup} className="grid gap-x-4 sm:grid-cols-[9.5rem_minmax(0,1fr)] xl:grid-cols-1">
+                  <dt className="font-semibold">{s.grup}</dt>
+                  <dd className="text-redup">{s.isi.join(", ")}</dd>
+                </div>
+              ))}
+            </dl>
+          </BarisSamping>
+
+          <BarisSamping label="Hasil">
+            <dl className="grid gap-6 sm:grid-cols-3 xl:grid-cols-1 xl:gap-4">
+              {proyek.hasil.map((h) => (
+                // dt wajib sebelum dd dalam HTML; flex-col-reverse menaruh angka di atas secara visual.
+                <div key={h.label} className="flex flex-col-reverse">
+                  <dt className="text-redup mt-1 text-sm leading-snug">{h.label}</dt>
+                  <dd className="tangan text-5xl font-bold">{h.angka}</dd>
+                </div>
+              ))}
+            </dl>
+          </BarisSamping>
+        </aside>
       </div>
     </Bagian>
+  );
+}
+
+// Seperti Baris, tetapi di kolom samping (1280px ke atas) label pindah ke atas isi karena kolomnya sempit.
+function BarisSamping({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="grid gap-2 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-8 xl:grid-cols-1 xl:gap-3">
+      <h3 className="tangan text-2xl">{label}</h3>
+      <div>{children}</div>
+    </div>
   );
 }
 
