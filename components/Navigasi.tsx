@@ -25,7 +25,7 @@ export function Navigasi() {
             <path d="M4 28V7a3 3 0 0 1 6 0v19a5 5 0 0 1-10 0V9" />
           </svg>
         </a>
-        <ul className="text-redup ml-auto hidden gap-5 text-sm font-medium sm:flex lebar:hidden">
+        <ul className="text-redup ml-auto hidden gap-5 text-sm font-medium md:flex lebar:hidden">
           {tautan.map((t) => (
             <li key={t.href}>
               <a
@@ -42,15 +42,15 @@ export function Navigasi() {
             mana pun tanpa menggulir ke Kontak. */}
         <a
           href={`mailto:${profil.kontak.email}`}
-          className="border-teks/20 hover:border-pulpen hover:text-pulpen ml-auto hidden rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors sm:ml-0 sm:inline-flex lebar:ml-auto"
+          className="border-teks/20 hover:border-pulpen hover:text-pulpen ml-auto hidden rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors md:ml-0 md:inline-flex lebar:ml-auto"
         >
           Kirim email
         </a>
-        <div className="ml-auto sm:ml-0">
+        <div className="ml-auto md:ml-0">
           <TemaToggle />
         </div>
       </nav>
-      <ul aria-label="Bagian halaman" className="tab-hp-baris sm:hidden">
+      <ul aria-label="Bagian halaman" className="tab-hp-baris md:hidden">
         {tautan.map((t) => (
           <li key={t.href}>
             <a href={t.href} data-penanda="" className="tab-hp" style={{ "--warna": t.warna } as React.CSSProperties}>

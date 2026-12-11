@@ -85,9 +85,10 @@ export function Proyek() {
 function Sketsa() {
   return (
     <figure className="mt-16 max-w-5xl">
-      <ol aria-label="Alur utama klien" className="flex flex-col items-start gap-1 lg:flex-row lg:items-center">
+      {/* Mendatar mulai 1280px: di 1024 lima langkah tidak muat di dalam jilid dan halaman bergeser 20px (11 Des). */}
+      <ol aria-label="Alur utama klien" className="flex flex-col items-start gap-1 xl:flex-row xl:items-center">
         {proyek.alur.map((langkah, i) => (
-          <li key={langkah} className="flex flex-col items-start gap-1 lg:flex-row lg:items-center">
+          <li key={langkah} className="flex flex-col items-start gap-1 xl:flex-row xl:items-center">
             <span
               className={`sketsa tangan bg-latar px-3.5 py-2 text-lg whitespace-nowrap ${i % 2 ? "sketsa-2 -rotate-1" : "rotate-1"}`}
             >
@@ -142,7 +143,7 @@ function Panah() {
     <svg
       aria-hidden="true"
       viewBox="0 0 48 20"
-      className="text-pulpen ml-6 h-5 w-10 shrink-0 rotate-90 lg:mx-1 lg:ml-1 lg:rotate-0"
+      className="text-pulpen ml-6 h-5 w-10 shrink-0 rotate-90 xl:mx-1 xl:ml-1 xl:rotate-0"
       fill="none"
       stroke="currentColor"
       strokeWidth="2"

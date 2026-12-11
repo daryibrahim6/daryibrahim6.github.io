@@ -3,8 +3,10 @@ import { Bagian } from "./Bagian";
 
 // Skill sebelum lawan sesudah magang, per kelompok. Catatan lama dicoret pulpen (<del>), catatan baru ditulis di
 // sebelahnya. Judul kolom tampil sekali di layar lebar; di HP (dan untuk pembaca layar) label kolom ada di tiap kelompok.
-const kolom = "grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] sm:gap-8";
-const barisKelompok = "grid gap-3 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-8";
+// Titik henti dinaikkan 11 Des (jilid binder memakan lebar; di 640 kolom sempat tinggal 89px): sebelum/sesudah
+// berdampingan mulai 768px, label kelompok di kiri mulai 1024px.
+const kolom = "grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-8";
+const barisKelompok = "grid gap-3 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-8";
 
 export function Skill() {
   return (
@@ -14,7 +16,7 @@ export function Skill() {
       judul="Skill sebelum lawan sesudah"
       pengantar="Kolom kiri diambil dari portfolio saya Februari 2026, sebelum magang. Yang dicoret sudah saya tulis ulang sesudah magang, bukan berarti dilupakan."
     >
-      <div aria-hidden="true" className={`${barisKelompok} border-garis hidden border-b pb-3 sm:grid`}>
+      <div aria-hidden="true" className={`${barisKelompok} border-garis hidden border-b pb-3 md:grid`}>
         <span />
         <div className={`${kolom} tangan text-xl`}>
           <span>sebelum magang</span>
@@ -36,7 +38,7 @@ export function Skill() {
                 <div>
                   {k.sebelum.length > 0 && (
                     <>
-                      <p className="tangan text-lg sm:sr-only">sebelum magang</p>
+                      <p className="tangan text-lg md:sr-only">sebelum magang</p>
                       <ul className="space-y-1.5">
                         {k.sebelum.map((s) => (
                           <li key={s}>
@@ -48,7 +50,7 @@ export function Skill() {
                   )}
                 </div>
                 <div>
-                  <p className="tangan text-lg sm:sr-only">sesudah magang</p>
+                  <p className="tangan text-lg md:sr-only">sesudah magang</p>
                   <ul className="space-y-1.5">
                     {k.sesudah.map((s) => (
                       <li key={s} className="flex gap-2">
