@@ -24,7 +24,7 @@ function temaServer(): Tema | null {
 // Tombol ikon (9 Des 2026: teks "Mode gelap" terasa janggal). Pola aksesibel: nama tetap "Mode gelap" dan
 // aria-pressed menyatakan nyala atau mati (hidde.blog/dark-light). Ikon menunjukkan tujuan: bulan saat terang
 // (klik untuk gelap), matahari saat gelap (klik untuk terang). Area sentuh 40px.
-export function TemaToggle() {
+export function TemaToggle({ teks }: { teks: { nama: string; keTerang: string; keGelap: string } }) {
   const tema = useSyncExternalStore<Tema | null>(langganan, temaSekarang, temaServer);
   const gelap = tema === "dark";
 
@@ -42,9 +42,9 @@ export function TemaToggle() {
     <button
       type="button"
       onClick={ganti}
-      aria-label="Mode gelap"
+      aria-label={teks.nama}
       aria-pressed={tema === null ? undefined : gelap}
-      title={gelap ? "Ganti ke mode terang" : "Ganti ke mode gelap"}
+      title={gelap ? teks.keTerang : teks.keGelap}
       className="hover:text-pulpen hover:bg-latar/70 inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors"
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">

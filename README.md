@@ -11,7 +11,8 @@ referensi pilihan Dary, ditulis ulang sendiri (bukan salinan):
 | jeremiebouchard.com | nama besar ditimpa foto, penutup dengan foto di dalam kalimat | hero dan sampul belakang (Kontak) |
 | hellomomo.co | satu kalimat sikap berukuran besar | pembuka bagian Tentang |
 
-Alamat: <https://daryibrahim6.github.io>
+Alamat: <https://daryibrahim6.github.io> (Indonesia) dan <https://daryibrahim6.github.io/en/> (Inggris, sejak 14 Des
+2026). Tombol ID / EN di bilah atas berpindah di antara keduanya.
 
 ## Menjalankan di laptop
 
@@ -25,21 +26,28 @@ npm run build    # hasil statis di folder out/
 
 | Berkas | Isi |
 |---|---|
-| `data/profil.ts` | Nama, peran, kalimat satu baris, kalimat sikap, tulisan di balik polaroid, foto, kontak, dan bagian Tentang saya. Semua teks pribadi di sini. |
-| `data/perjalanan.ts` | 24 minggu magang: ringkasan per minggu dan pelajaran dari kegagalan. |
-| `data/bab.ts` | 6 bab perjalanan (satu bab satu bulan): tantangan, keputusan, hasil, diringkas dari minggu-minggu di `perjalanan.ts`. |
-| `data/proyek.ts` | Proyek KonsulExpert: masalah per peran pengguna, peran saya, alat, cara kerja, hasil, dan langkah sketsa alur. |
-| `data/skill.ts` | Skill per kelompok: sebelum (portfolio Februari 2026), sesudah magang, dan yang tetap. |
-| `app/layout.tsx` | Kerangka HTML, huruf (next/font), metadata, dan skrip tema yang jalan sebelum halaman tampil. |
-| `app/page.tsx` | Satu halaman yang menyusun semua lembar sesuai urutan brief mentor. |
+| `data/isi.ts` | Pintu semua isi per bahasa (`ambilIsi("id")` atau `ambilIsi("en")`) dan teks antarmuka: label menu, tombol, aria. Teks Inggris bertipe sama dengan teks Indonesia, jadi label yang lupa diterjemahkan membuat typecheck gagal. |
+| `data/profil.ts` | Nama, foto, kontak (sama di kedua bahasa), lalu per bahasa: peran, kalimat satu baris, kalimat sikap, tulisan di balik polaroid, dan bagian Tentang saya. Semua teks pribadi di sini. |
+| `data/perjalanan.ts` | 24 minggu magang: ringkasan per minggu dan pelajaran dari kegagalan, teks Indonesia dan Inggris berdampingan. |
+| `data/bab.ts` | 6 bab perjalanan (satu bab satu bulan): tantangan, keputusan, hasil, diringkas dari minggu-minggu di `perjalanan.ts`, dua bahasa berdampingan. |
+| `data/proyek.ts` | Proyek KonsulExpert per bahasa: masalah per peran pengguna, peran saya, alat, cara kerja, hasil, dan langkah sketsa alur. |
+| `data/skill.ts` | Skill per kelompok per bahasa: sebelum (portfolio Februari 2026), sesudah magang, dan yang tetap. |
+| `app/(id)/layout.tsx`, `app/(en)/en/layout.tsx` | Root layout tiap bahasa: `<html lang>`, metadata (termasuk hreflang), dan gambar pratinjau tautan di folder yang sama. Folder berkurung (route group) tidak mengubah alamat. |
+| `app/(id)/page.tsx`, `app/(en)/en/page.tsx` | Halaman tiap bahasa; keduanya memakai `components/Beranda.tsx` yang menyusun semua lembar sesuai urutan brief mentor. |
+| `components/Kerangka.tsx` | Yang sama untuk kedua bahasa: huruf (next/font), metadata per bahasa, dan skrip tema yang jalan sebelum halaman tampil. |
+| `app/global-not-found.tsx` | Halaman 404 dua bahasa (dua root layout tidak punya satu layout bersama untuk 404; diaktifkan `experimental.globalNotFound`). |
 | `app/globals.css` | Warna terang dan gelap sebagai variabel CSS (dipakai Tailwind lewat `@theme inline`) dan benda buku catatan: lembar, selotip, polaroid, sketsa, catatan tempel, post-it. |
-| `components/*.tsx` | Satu komponen per bagian. Yang berjalan di browser (`"use client"`) hanya `TemaToggle` (ganti tema), `FotoDiri` (polaroid dibalik), `SalinEmail` (salin email), dan `Tumpukan` (ukur tinggi lembar dan tandai bab di menu). |
+| `components/*.tsx` | Satu komponen per bagian. Yang berjalan di browser (`"use client"`) hanya `TemaToggle` (ganti tema), `FotoDiri` (polaroid dibalik), `SalinEmail` (salin email), `KontrolGeser` (tombol bab Perjalanan), dan `Tumpukan` (ukur tinggi lembar dan tandai bab di menu); mereka hanya menerima teks yang ditampilkan lewat props, jadi kamus bahasa tidak ikut terkirim ke browser. |
 | `.github/workflows/deploy.yml` | Build otomatis dan terbit ke GitHub Pages setiap push ke branch `site`. |
 
 Keputusan teknis singkat:
 
 - **Ekspor statis** (`output: "export"` di `next.config.ts`): tidak perlu server, gratis di GitHub Pages, dan cepat.
 - **Data terpisah dari tampilan**: mengganti teks tidak perlu menyentuh komponen.
+- **Dua bahasa** (14 Des 2026): Indonesia tetap di alamat utama, Inggris di `/en/`, masing-masing dengan root layout
+  sendiri supaya `<html lang>` benar sejak HTML pertama. Tombol ID / EN memakai `<a>` biasa, bukan `next/link`:
+  pindah root layout selalu memuat ulang halaman, dan prefetch `next/link` meminta berkas yang tidak ada di ekspor
+  statis untuk route group (dua galat 404 di konsol per kunjungan, temuan uji 14 Des).
 - **Lembar bertumpuk**: tiap lembar `position: sticky` dengan `top: min(0px, 100svh - tinggi lembar)`, jadi lembar
   menempel tepat saat ujung bawahnya sampai di bawah layar, lalu lembar berikutnya naik menutupinya. Tinggi lembar
   diukur `Tumpukan` lewat `ResizeObserver`. Tanpa JavaScript, atau bila pengguna memilih gerak dikurangi, halaman
@@ -47,7 +55,7 @@ Keputusan teknis singkat:
   tidak tertutup atau terlempar ke luar layar (WCAG 2.4.11); `scroll-padding-top` menjaga fokus tidak tertutup bilah
   atas.
 - **Aksesibilitas**: tautan "Lewati ke isi utama", fokus keyboard terlihat, tombol tema dengan nama tetap "Mode gelap"
-  dan `aria-pressed`, menu menandai bab yang sedang dibaca dengan `aria-current`, `<details>` untuk catatan per minggu
+  dan `aria-pressed`, tombol bahasa dengan atribut `lang` dan nama lengkap bahasa untuk pembaca layar, menu menandai bab yang sedang dibaca dengan `aria-current`, `<details>` untuk catatan per minggu
   (bisa dibuka dengan keyboard tanpa JavaScript), catatan lama skill memakai `<del>`, animasi berhenti bila pengguna
   memilih gerak dikurangi.
 - **Gerak kecil**: stabilo menyapu kalimat pembuka, garis tinta perjalanan terisi saat digulir, titik bab menyala,
@@ -78,6 +86,8 @@ Commit memakai email portfolio (`git config user.email` di repo ini), bukan emai
 ## Sebelum diposting
 
 1. Foto diri: SUDAH (8 Des; diganti 13 Des ke foto yang matanya menatap kamera: `public/foto-diri.webp` 512x640,
-   `foto-diri-800.webp`, `foto-diri-1000.webp`, `foto-bulat.webp`, dan gambar pratinjau tautan `app/opengraph-image.png`).
+   `foto-diri-800.webp`, `foto-diri-1000.webp`, `foto-bulat.webp`, dan gambar pratinjau tautan; sejak 14 Des gambar
+   pratinjau ada per bahasa: `app/(id)/opengraph-image.png` dan `app/(en)/en/opengraph-image.png`, plus
+   `twitter-image.png` di folder yang sama).
 2. Minggu 24 di `data/perjalanan.ts`: perbarui ringkasannya bila ada pekerjaan baru sampai 12 Des.
 3. Cek Lighthouse (Performance dan Accessibility minimal 80) di halaman yang sudah online.
