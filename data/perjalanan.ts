@@ -163,7 +163,7 @@ export const perjalanan: Minggu[] = [
     tanggal: { id: "5-9 Okt", en: "Oct 5-9" },
     pesan: {
       id: "re-audit versi 3 untuk 23 alur; desain ulang beranda dan halaman detail konsultan",
-      en: "third round of re-audits for 23 flows; redesign of the home page and the consultant detail page",
+      en: "version 3 re-audit of 23 flows; redesign of the home page and the consultant detail page",
     },
   },
   {
@@ -194,7 +194,7 @@ export const perjalanan: Minggu[] = [
     tanggal: { id: "26-30 Okt", en: "Oct 26-30" },
     pesan: {
       id: "alur sesi dari mockup sampai aplikasi: bayar, ruang tunggu, ruang sesi, laporan; 2FA admin wajib",
-      en: "session flow from mockup to app: payment, waiting room, session room, report; two-factor login required for admins",
+      en: "session flow from mockup to app: payment, waiting room, session room, report; 2FA required for admins",
     },
   },
   {

@@ -83,7 +83,7 @@ const isiBab: IsiBab[] = [
     },
     hasil: {
       id: "Mesin slot baru, video Jitsi di dalam aplikasi, invoice PDF, alur sesi lengkap, dan 2FA admin wajib.",
-      en: "A new slot engine, Jitsi video inside the app, PDF invoices, the full session flow, and two-factor login required for admins.",
+      en: "A new slot engine, Jitsi video inside the app, PDF invoices, the full session flow, and 2FA required for admins.",
     },
   },
   {

@@ -5,6 +5,7 @@ import type { Bahasa } from "./isi";
 // - `sesudah`: dari pekerjaan nyata selama magang.
 // - `tetap`: skill yang ada di kedua masa, ditulis sekali di atas kedua kolom.
 // 14 Des 2026 (pilihan Dary "testing disebut sekali saja"): testing hanya di baris Pengujian kelompok Kualitas.
+// 14 Des 2026 (Dary: menyebut merek AI terasa lebay; "ikut lu aja"): baris alat kerja ditulis tanpa merek.
 
 export type KelompokSkill = { nama: string; tetap?: string; sebelum: string[]; sesudah: string[] };
 
@@ -41,7 +42,7 @@ export const skill: Record<Bahasa, KelompokSkill[]> = {
       sebelum: ["Deploy: Vercel"],
       sesudah: [
         "Deploy: GitLab CI/CD, Docker, merge request dengan review mentor",
-        "Alat kerja: Claude Code, Claude Design, Playwright untuk foto layar dan dokumen",
+        "Alat kerja: alat bantu AI dan Playwright, untuk kode, foto layar, dan dokumen",
       ],
     },
     {
@@ -76,7 +77,7 @@ export const skill: Record<Bahasa, KelompokSkill[]> = {
       sebelum: ["Testing: not on my skill list yet"],
       sesudah: [
         "Testing: Vitest and Playwright",
-        "Security: TOTP two-factor login, login attempt limits, CSP, dependency audits, follow-up on penetration testing",
+        "Security: TOTP 2FA, login attempt limits, CSP, dependency audits, follow-up on penetration testing",
         "Accessibility: axe-core, color contrast, keyboard navigation",
       ],
     },
@@ -86,7 +87,7 @@ export const skill: Record<Bahasa, KelompokSkill[]> = {
       sebelum: ["Deploy: Vercel"],
       sesudah: [
         "Deploy: GitLab CI/CD, Docker, merge requests reviewed by my mentor",
-        "Work tools: Claude Code, Claude Design, Playwright for screenshots and documents",
+        "Work tools: AI assistants and Playwright, for code, screenshots, and documents",
       ],
     },
     {
