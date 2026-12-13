@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { profil } from "@/data/profil";
 
 // Foto diri sebagai polaroid yang ditempel selotip, berwarna sejak awal. Disentuh kursor: jadi lurus. Diklik: polaroid
 // dibalik dan belakangnya berisi catatan pulpen (easter egg pengganti terminal, 9 Des 2026; ide "hari pertama lawan hari
@@ -12,7 +11,20 @@ import { profil } from "@/data/profil";
 // tetap terbaca pembaca layar. Muka yang sedang tidak terlihat disembunyikan dari pembaca layar.
 // `besar`: dipakai hero pratinjau 10 Des (foto setinggi blok nama); memuat berkas 800 px lewat srcset dan tidak memakai
 // lebar bawaan, karena lebarnya diatur pemanggil.
-export function FotoDiri({ kelas = "", besar = false }: { kelas?: string; besar?: boolean }) {
+// 14 Des (dua bahasa): komponen klien ini hanya menerima teks yang ia tampilkan, bukan seluruh kamus.
+export function FotoDiri({
+  kelas = "",
+  besar = false,
+  foto,
+  balikFoto,
+  teks,
+}: {
+  kelas?: string;
+  besar?: boolean;
+  foto: string | null;
+  balikFoto: string[];
+  teks: { alt: string; balik: string; balikSr: string; tanda: string };
+}) {
   const [balik, setBalik] = useState(false);
 
   return (
@@ -26,14 +38,14 @@ export function FotoDiri({ kelas = "", besar = false }: { kelas?: string; besar?
       <div className="balikan relative">
         <div className="muka polaroid-kertas" aria-hidden={balik || undefined}>
           <div className="relative aspect-[4/5] overflow-hidden bg-neutral-200">
-            {profil.foto && (
+            {foto && (
               // eslint-disable-next-line @next/next/no-img-element -- situs statis; foto sudah dikecilkan manual
               <img
-                src={profil.foto}
-                srcSet={besar ? `${profil.foto} 512w, /foto-diri-800.webp 800w, /foto-diri-1000.webp 1000w` : undefined}
+                src={foto}
+                srcSet={besar ? `${foto} 512w, /foto-diri-800.webp 800w, /foto-diri-1000.webp 1000w` : undefined}
                 // Lebar tampil: kolom foto hero paling lebar 29rem (1024px ke atas), w-80 di 640px, w-60 di HP (kritik P8, 11 Des).
                 sizes={besar ? "(min-width: 1024px) 29rem, (min-width: 640px) 20rem, 15rem" : undefined}
-                alt={`Foto ${profil.nama}`}
+                alt={teks.alt}
                 width={512}
                 height={640}
                 // Foto menjadi elemen LCP (Lighthouse 8 Des): minta browser memuatnya lebih dulu.
@@ -42,13 +54,13 @@ export function FotoDiri({ kelas = "", besar = false }: { kelas?: string; besar?
               />
             )}
           </div>
-          <p className="tangan absolute right-0 bottom-2 left-0 text-center text-xl text-[#2747a6]">Dary, 2026</p>
+          <p className="tangan absolute right-0 bottom-2 left-0 text-center text-xl text-[#2747a6]">{teks.tanda}</p>
         </div>
         <div
           className="muka muka-belakang polaroid-kertas absolute inset-0 flex flex-col justify-center gap-3 px-5"
           aria-hidden={!balik || undefined}
         >
-          {profil.balikFoto.map((baris) => (
+          {balikFoto.map((baris) => (
             <p key={baris} className="tangan text-xl text-[#2747a6]">
               {baris}
             </p>
@@ -67,8 +79,8 @@ export function FotoDiri({ kelas = "", besar = false }: { kelas?: string; besar?
             <path d="M13 8a5 5 0 1 1-1.6-3.7" />
             <path d="M13 2.5v2.8h-2.8" />
           </svg>
-          balik
-          <span className="sr-only"> foto</span>
+          {teks.balik}
+          <span className="sr-only">{teks.balikSr}</span>
         </span>
       </button>
     </div>

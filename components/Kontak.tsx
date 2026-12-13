@@ -1,20 +1,20 @@
-import { profil } from "@/data/profil";
+import type { Isi } from "@/data/isi";
 import { SalinEmail } from "./SalinEmail";
 
 // Label "Kontak" di sampul gelap memakai kertas kraft yang sama dengan label nama di bilah atas (kritik P11, 11 Des):
 // selotip ungu muda di atas biru tua tampak seperti teks yang tidak sengaja terseleksi.
 const warna = "#f1e6cf";
 
-const lain = [
-  { nama: "LinkedIn", href: profil.kontak.linkedin },
-  { nama: "GitHub", href: profil.kontak.github },
-];
-
 // Lembar terakhir: sampul belakang buku yang gelap. Kalimat ajakan besar dengan foto kecil di dalam kalimat (ciri
 // penutup jeremiebouchard.com). Email jadi tombol utama; LinkedIn dan GitHub di bawahnya. Kaki halaman ada di sini.
 // 11 Des (keluhan Dary): foto pil lebar memotong dagu dan berwarna abu. Sekarang stiker bulat berwarna dari potongan
 // persegi khusus (foto-bulat.webp, kepala sampai dagu utuh), sedikit miring dengan tepi putih seperti stiker.
-export function Kontak() {
+export function Kontak({ isi }: { isi: Isi }) {
+  const { profil, ui } = isi;
+  const lain = [
+    { nama: "LinkedIn", href: profil.kontak.linkedin },
+    { nama: "GitHub", href: profil.kontak.github },
+  ];
   return (
     <section
       id="kontak"
@@ -27,11 +27,11 @@ export function Kontak() {
       <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col">
         <h2 id="kontak-judul" className="text-xl font-extrabold text-[#1f1d1a]">
           <span className="selotip-judul" style={{ "--warna": warna } as React.CSSProperties}>
-            Kontak
+            {ui.kontak.judul}
           </span>
         </h2>
         <p className="mt-6 text-[clamp(3.2rem,11vw,8.5rem)] leading-[0.92] font-extrabold tracking-[-0.045em]">
-          Ayo{" "}
+          {ui.kontak.ajakAwal}{" "}
           {profil.foto && (
             // eslint-disable-next-line @next/next/no-img-element -- situs statis; hiasan, foto yang sama dengan hero
             <img
@@ -43,10 +43,10 @@ export function Kontak() {
               className="inline-block h-[0.8em] w-[0.8em] rotate-[-6deg] rounded-full border-[0.045em] border-[#fdfdfb] object-cover align-[-0.07em] shadow-[0_0.06em_0.18em_rgb(0_0_0/0.35)]"
             />
           )}{" "}
-          ngobrol.
+          {ui.kontak.ajakAkhir}
         </p>
         <p className="text-sampul-redup mt-8 max-w-xl text-lg leading-relaxed">
-          Terbuka untuk pekerjaan fullstack, pengujian, atau proyek yang butuh orang teliti. Paling cepat lewat email.
+          {ui.kontak.ajakan}
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -56,7 +56,7 @@ export function Kontak() {
           >
             {profil.kontak.email}
           </a>
-          <SalinEmail email={profil.kontak.email} />
+          <SalinEmail email={profil.kontak.email} teks={ui.kontak.salin} />
         </div>
         <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
           {lain.map((l) => (
@@ -68,18 +68,14 @@ export function Kontak() {
                 className="decoration-sampul-teks/40 hover:decoration-sampul-teks font-semibold underline decoration-2 underline-offset-4"
               >
                 {l.nama}
-                <span className="sr-only"> (buka di tab baru)</span>
+                <span className="sr-only">{ui.kontak.tabBaru}</span>
               </a>
             </li>
           ))}
         </ul>
 
         <footer className="text-sampul-redup mt-auto border-t border-white/15 pt-6 text-sm leading-relaxed">
-          <p>
-            Dibuat dengan Next.js dan Tailwind CSS, di-deploy ke GitHub Pages lewat GitHub Actions. Huruf Plus Jakarta Sans
-            dan Kalam (SIL Open Font License). Foto layar KonsulExpert memakai data uji fiktif; tidak memuat data asli,
-            kode sumber, atau kredensial kantor.
-          </p>
+          <p>{ui.kontak.kaki}</p>
         </footer>
       </div>
     </section>

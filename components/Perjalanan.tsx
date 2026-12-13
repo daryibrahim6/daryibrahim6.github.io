@@ -1,4 +1,4 @@
-import { bab } from "@/data/bab";
+import type { Isi } from "@/data/isi";
 import { Bagian } from "./Bagian";
 import { KontrolGeser } from "./KontrolGeser";
 
@@ -14,23 +14,21 @@ import { KontrolGeser } from "./KontrolGeser";
 // bawah tidak pernah ditahan. Urutan HTML tetap urutan bab untuk keyboard dan pembaca layar. Di HP tampil sebagai
 // jalur vertikal seperti sebelumnya.
 
-const baris = [
-  { kunci: "tantangan", label: "Tantangan" },
-  { kunci: "keputusan", label: "Keputusan" },
-  { kunci: "hasil", label: "Hasil" },
-] as const;
+const baris = ["tantangan", "keputusan", "hasil"] as const;
 
-export function Perjalanan() {
+export function Perjalanan({ isi }: { isi: Isi }) {
+  const { bab, ui } = isi;
+  const t = ui.perjalanan;
   return (
     <Bagian
       id="perjalanan"
-      judul="Perjalanan magang"
-      pengantar="Enam bulan, enam bab. Tiap bab berisi tantangan terbesar bulan itu, keputusan yang saya ambil, dan hasilnya. Kegagalan dan pelajarannya ditempel di samping; catatan per minggu bisa dibuka di tiap bab."
+      judul={t.judul}
+      pengantar={t.pengantar}
       sesudah={
         <>
           <div className="geser-luar mx-auto max-w-[72rem]">
-            <KontrolGeser jumlah={bab.length} label={bab.map((b) => b.bulan)} />
-            <div id="bab-geser" role="region" aria-label="Enam bab perjalanan magang" className="geser-bingkai">
+            <KontrolGeser jumlah={bab.length} label={bab.map((b) => b.bulan)} teks={ui.geser} />
+            <div id="bab-geser" role="region" aria-label={t.wilayah} className="geser-bingkai">
               <div className="relative">
                 <span aria-hidden="true" className="geser-garis bg-garis absolute top-4 bottom-4 left-[7px] w-0.5 rounded-full" />
                 <span
@@ -48,17 +46,17 @@ export function Perjalanan() {
                             <p className="flex flex-wrap items-baseline gap-x-3">
                               <span className="tangan text-3xl font-bold">{b.bulan}</span>
                               <span className="text-redup text-sm">
-                                Bab {b.ke}, {b.rentang}
+                                {t.bab(b.ke, b.rentang)}
                               </span>
                             </p>
                             <h3 id={`bab-${b.ke}`} className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
                               {b.judul}
                             </h3>
                             <dl className="mt-5 space-y-3">
-                              {baris.map((r) => (
-                                <div key={r.kunci} className="grid gap-1 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-4">
-                                  <dt className="font-semibold">{r.label}</dt>
-                                  <dd className="text-redup leading-relaxed">{b[r.kunci]}</dd>
+                              {baris.map((k) => (
+                                <div key={k} className="grid gap-1 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-4">
+                                  <dt className="font-semibold">{t[k]}</dt>
+                                  <dd className="text-redup leading-relaxed">{b[k]}</dd>
                                 </div>
                               ))}
                             </dl>
@@ -71,12 +69,12 @@ export function Perjalanan() {
                                 >
                                   ›
                                 </span>
-                                Catatan per minggu ({b.minggu.length} minggu)
+                                {t.catatanMinggu(b.minggu.length)}
                               </summary>
                               <ul className="border-garis mt-4 space-y-3 border-l-2 pl-4">
                                 {b.minggu.map((m) => (
                                   <li key={m.ke} className="text-sm leading-relaxed">
-                                    <span className="font-semibold">Minggu {m.ke}</span>{" "}
+                                    <span className="font-semibold">{t.minggu(m.ke)}</span>{" "}
                                     <span className="text-redup">({m.tanggal})</span>: {m.pesan}
                                   </li>
                                 ))}
@@ -88,7 +86,7 @@ export function Perjalanan() {
                             <div className="space-y-5 lg:pt-14">
                               {pelajaran.map((m) => (
                                 <div key={m.ke} className="catatan-tempel max-w-sm p-4">
-                                  <p className="tangan kartu-judul text-lg">pelajaran, minggu {m.ke}</p>
+                                  <p className="tangan kartu-judul text-lg">{t.pelajaran(m.ke)}</p>
                                   <p className="mt-1 text-sm leading-relaxed">{m.pelajaran}</p>
                                 </div>
                               ))}
@@ -102,7 +100,7 @@ export function Perjalanan() {
               </div>
             </div>
           </div>
-          <p className="tangan mx-auto mt-10 max-w-[72rem] pl-10 text-2xl sm:pl-14">12 Desember 2026: magang selesai.</p>
+          <p className="tangan mx-auto mt-10 max-w-[72rem] pl-10 text-2xl sm:pl-14">{t.selesai}</p>
         </>
       }
     >

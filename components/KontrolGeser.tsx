@@ -19,7 +19,15 @@ function geserKe(i: number) {
   });
 }
 
-export function KontrolGeser({ jumlah, label }: { jumlah: number; label: string[] }) {
+export function KontrolGeser({
+  jumlah,
+  label,
+  teks,
+}: {
+  jumlah: number;
+  label: string[];
+  teks: { petunjuk: string; bab: string; dari: string; sebelumnya: string; berikutnya: string };
+}) {
   const [aktif, setAktif] = useState(0);
   const [bisaGeser, setBisaGeser] = useState(false);
 
@@ -67,7 +75,7 @@ export function KontrolGeser({ jumlah, label }: { jumlah: number; label: string[
   if (!bisaGeser) return null;
   return (
     <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
-      <p className="tangan text-xl">geser ke samping, atau pakai tombol di kanan</p>
+      <p className="tangan text-xl">{teks.petunjuk}</p>
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-1.5">
           {label.map((l, i) => (
@@ -75,7 +83,7 @@ export function KontrolGeser({ jumlah, label }: { jumlah: number; label: string[
               key={l}
               type="button"
               onClick={() => geserKe(i)}
-              aria-label={`Bab ${i + 1}: ${l}`}
+              aria-label={`${teks.bab} ${i + 1}: ${l}`}
               aria-current={i === aktif ? "step" : undefined}
               className="group grid h-8 w-6 place-items-center"
             >
@@ -88,13 +96,13 @@ export function KontrolGeser({ jumlah, label }: { jumlah: number; label: string[
           ))}
         </div>
         <p className="text-redup w-24 text-center text-sm tabular-nums" aria-live="polite">
-          Bab {aktif + 1} dari {jumlah}
+          {teks.bab} {aktif + 1} {teks.dari} {jumlah}
         </p>
         <button
           type="button"
           onClick={() => geserKe(Math.max(0, aktif - 1))}
           disabled={aktif === 0}
-          aria-label="Bab sebelumnya"
+          aria-label={teks.sebelumnya}
           className="border-teks/25 hover:border-pulpen hover:text-pulpen grid h-10 w-10 place-items-center rounded-full border text-lg transition-colors disabled:opacity-35 disabled:hover:border-current"
         >
           ‹
@@ -103,7 +111,7 @@ export function KontrolGeser({ jumlah, label }: { jumlah: number; label: string[
           type="button"
           onClick={() => geserKe(Math.min(jumlah - 1, aktif + 1))}
           disabled={aktif === jumlah - 1}
-          aria-label="Bab berikutnya"
+          aria-label={teks.berikutnya}
           className="border-teks/25 hover:border-pulpen hover:text-pulpen grid h-10 w-10 place-items-center rounded-full border text-lg transition-colors disabled:opacity-35 disabled:hover:border-current"
         >
           ›

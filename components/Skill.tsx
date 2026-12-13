@@ -1,4 +1,4 @@
-import { skill } from "@/data/skill";
+import type { Isi } from "@/data/isi";
 import { Bagian } from "./Bagian";
 
 // Skill sebelum lawan sesudah magang, per kelompok. Catatan lama dicoret pulpen (<del>), catatan baru ditulis di
@@ -8,19 +8,16 @@ import { Bagian } from "./Bagian";
 const kolom = "grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-8";
 const barisKelompok = "grid gap-3 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-8";
 
-export function Skill() {
+export function Skill({ isi }: { isi: Isi }) {
+  const { skill, ui } = isi;
+  const t = ui.skill;
   return (
-    <Bagian
-      id="skill"
-      kertas="kotak"
-      judul="Skill sebelum lawan sesudah"
-      pengantar="Kolom kiri diambil dari portfolio saya Februari 2026, sebelum magang. Yang dicoret sudah saya tulis ulang sesudah magang, bukan berarti dilupakan."
-    >
+    <Bagian id="skill" kertas="kotak" judul={t.judul} pengantar={t.pengantar}>
       <div aria-hidden="true" className={`${barisKelompok} border-garis hidden border-b pb-3 md:grid`}>
         <span />
         <div className={`${kolom} tangan text-xl`}>
-          <span>sebelum magang</span>
-          <span>sesudah magang</span>
+          <span>{t.sebelum}</span>
+          <span>{t.sesudah}</span>
         </div>
       </div>
 
@@ -31,14 +28,14 @@ export function Skill() {
             <div>
               {k.tetap && (
                 <p className="text-redup mb-3">
-                  <span className="text-teks font-semibold">Tetap:</span> {k.tetap}
+                  <span className="text-teks font-semibold">{t.tetap}</span> {k.tetap}
                 </p>
               )}
               <div className={kolom}>
                 <div>
                   {k.sebelum.length > 0 && (
                     <>
-                      <p className="tangan text-lg md:sr-only">sebelum magang</p>
+                      <p className="tangan text-lg md:sr-only">{t.sebelum}</p>
                       <ul className="space-y-1.5">
                         {k.sebelum.map((s) => (
                           <li key={s}>
@@ -50,7 +47,7 @@ export function Skill() {
                   )}
                 </div>
                 <div>
-                  <p className="tangan text-lg md:sr-only">sesudah magang</p>
+                  <p className="tangan text-lg md:sr-only">{t.sesudah}</p>
                   <ul className="space-y-1.5">
                     {k.sesudah.map((s) => (
                       <li key={s} className="flex gap-2">

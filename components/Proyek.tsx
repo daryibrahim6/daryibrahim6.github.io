@@ -1,14 +1,15 @@
-import { proyek } from "@/data/proyek";
+import type { Isi } from "@/data/isi";
 import { Bagian, Baris } from "./Bagian";
 
 // Proyek magang sebagai satu studi kasus: masalah, peran, alat, cara kerja, hasil (urutan brief mentor).
 // 11 Des (pilihan Dary): dua foto layar berdata uji fiktif ditempel seperti cetakan foto di kertas, lalu sketsa alur
 // garis tangan. Brief mentor membolehkan "demo data dummy"; panel admin tetap tidak ditampilkan.
-export function Proyek() {
+export function Proyek({ isi }: { isi: Isi }) {
+  const { proyek, ui } = isi;
   return (
-    <Bagian id="proyek" judul={`Proyek magang: ${proyek.nama}`} pengantar={proyek.ringkas}>
-      <FotoLayar />
-      <Sketsa />
+    <Bagian id="proyek" judul={ui.proyek.judul(proyek.nama)} pengantar={proyek.ringkas}>
+      <FotoLayar isi={isi} />
+      <Sketsa isi={isi} />
 
       {/* 11 Des (keluhan lama Dary "kanan kosong", kritik P3): di 1280px ke atas catatan dibagi dua kolom. Kiri:
           masalah, peran, cara kerja. Kanan: alat dan hasil di kartu bergaris tepi (tidak menempel saat digulir, karena
@@ -16,7 +17,7 @@ export function Proyek() {
           Di bawah 1280px kolom kanan turun ke bawah dengan urutan brief mentor tetap (alat sebelum hasil). */}
       <div className="mt-16 grid gap-10 leading-relaxed xl:grid-cols-[minmax(0,1fr)_19rem] xl:gap-14">
         <div className="space-y-10">
-        <Baris label="Masalah">
+        <Baris label={ui.proyek.masalah}>
           <dl className="space-y-3">
             {proyek.masalah.map((m) => (
               <div key={m.siapa} className="grid gap-1 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-4">
@@ -27,7 +28,7 @@ export function Proyek() {
           </dl>
         </Baris>
 
-        <Baris label="Peran saya">
+        <Baris label={ui.proyek.peran}>
           <ul className="text-redup space-y-2">
             {proyek.peran.map((p) => (
               <li key={p} className="flex gap-2">
@@ -40,7 +41,7 @@ export function Proyek() {
           </ul>
         </Baris>
 
-        <Baris label="Cara kerja">
+        <Baris label={ui.proyek.caraKerja}>
           <ol className="space-y-4">
             {proyek.proses.map((p, i) => (
               <li key={p.langkah} className="flex gap-4">
@@ -59,8 +60,8 @@ export function Proyek() {
         </Baris>
         </div>
 
-        <aside aria-label="Alat dan hasil" className="kartu-samping space-y-10 xl:self-start">
-          <BarisSamping label="Alat">
+        <aside aria-label={ui.proyek.samping} className="kartu-samping space-y-10 xl:self-start">
+          <BarisSamping label={ui.proyek.alat}>
             <dl className="space-y-1.5">
               {proyek.stack.map((s) => (
                 <div key={s.grup} className="grid gap-x-4 sm:grid-cols-[9.5rem_minmax(0,1fr)] xl:grid-cols-1">
@@ -71,7 +72,7 @@ export function Proyek() {
             </dl>
           </BarisSamping>
 
-          <BarisSamping label="Hasil">
+          <BarisSamping label={ui.proyek.hasil}>
             <dl className="grid gap-6 sm:grid-cols-3 xl:grid-cols-1 xl:gap-4">
               {proyek.hasil.map((h) => (
                 // dt wajib sebelum dd dalam HTML; flex-col-reverse menaruh angka di atas secara visual.
@@ -100,11 +101,12 @@ function BarisSamping({ label, children }: { label: string; children: React.Reac
 
 // Sketsa alur utama klien: kotak bergaris tangan dan panah pulpen. Satu baris di layar lebar (1024px ke atas);
 // di bawahnya tersusun ke bawah supaya tidak ada panah yang menggantung di ujung baris.
-function Sketsa() {
+function Sketsa({ isi }: { isi: Isi }) {
+  const { proyek, ui } = isi;
   return (
     <figure className="mt-16 max-w-5xl">
       {/* Mendatar mulai 1280px: di 1024 lima langkah tidak muat di dalam jilid dan halaman bergeser 20px (11 Des). */}
-      <ol aria-label="Alur utama klien" className="flex flex-col items-start gap-1 xl:flex-row xl:items-center">
+      <ol aria-label={ui.proyek.alur} className="flex flex-col items-start gap-1 xl:flex-row xl:items-center">
         {proyek.alur.map((langkah, i) => (
           <li key={langkah} className="flex flex-col items-start gap-1 xl:flex-row xl:items-center">
             <span
@@ -116,14 +118,15 @@ function Sketsa() {
           </li>
         ))}
       </ol>
-      <figcaption className="tangan mt-5 text-lg">sketsa alur klien, digambar ulang sendiri</figcaption>
+      <figcaption className="tangan mt-5 text-lg">{ui.proyek.ketSketsa}</figcaption>
     </figure>
   );
 }
 
 // Dua cetakan foto layar bertempel selotip, sedikit miring seperti ditempel tangan; yang kedua turun sedikit di layar
 // lebar supaya terasa ditempel, bukan grid kartu. Gambar 640 px untuk HP, 1200 px untuk layar lebar.
-function FotoLayar() {
+function FotoLayar({ isi }: { isi: Isi }) {
+  const { proyek, ui } = isi;
   return (
     <figure className="max-w-5xl">
       <ul className="grid gap-10 md:grid-cols-2 md:gap-8">
@@ -149,9 +152,7 @@ function FotoLayar() {
           </li>
         ))}
       </ul>
-      <figcaption className="text-redup mt-6 text-sm">
-        Foto layar dari server uji lokal. Semua nama, jadwal, dan angka di dalamnya adalah data uji fiktif.
-      </figcaption>
+      <figcaption className="text-redup mt-6 text-sm">{ui.proyek.ketFoto}</figcaption>
     </figure>
   );
 }
