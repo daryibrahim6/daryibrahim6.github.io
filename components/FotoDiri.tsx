@@ -4,7 +4,7 @@ import { useState } from "react";
 
 // Foto diri sebagai polaroid yang ditempel selotip, berwarna sejak awal. Disentuh kursor: jadi lurus. Diklik: polaroid
 // dibalik dan belakangnya berisi catatan pulpen (easter egg pengganti terminal, 9 Des 2026; ide "hari pertama lawan hari
-// terakhir" dari brief mentor). 11 Des (keluhan Dary "harus hover dulu biar berwarna, takutnya orang gatau"): efek hitam
+// terakhir" dari brief mentor). 11 Des (revisi: foto baru berwarna saat hover, pengunjung bisa tidak tahu): efek hitam
 // putih ke berwarna dibuang, dan petunjuk "balik" selalu terlihat, tidak lagi menunggu hover, karena fitur yang hanya
 // muncul saat hover tidak ditemukan pengguna HP maupun sebagian pengguna laptop.
 // Tombol menutupi seluruh polaroid supaya mudah diklik, tetapi foto tetap di luar tombol sehingga teks alternatifnya

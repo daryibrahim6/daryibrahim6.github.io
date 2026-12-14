@@ -7,7 +7,7 @@ const warna = "#f1e6cf";
 
 // Lembar terakhir: sampul belakang buku yang gelap. Kalimat ajakan besar dengan foto kecil di dalam kalimat (ciri
 // penutup jeremiebouchard.com). Email jadi tombol utama; LinkedIn dan GitHub di bawahnya. Kaki halaman ada di sini.
-// 11 Des (keluhan Dary): foto pil lebar memotong dagu dan berwarna abu. Sekarang stiker bulat berwarna dari potongan
+// 11 Des (revisi): foto pil lebar memotong dagu dan berwarna abu. Sekarang stiker bulat berwarna dari potongan
 // persegi khusus (foto-bulat.webp, kepala sampai dagu utuh), sedikit miring dengan tepi putih seperti stiker.
 export function Kontak({ isi }: { isi: Isi }) {
   const { profil, ui } = isi;

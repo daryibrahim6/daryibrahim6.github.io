@@ -39,6 +39,7 @@ function GantiBahasa({ bahasa, label }: { bahasa: Bahasa; label: string }) {
             lang={p.bahasa}
             hrefLang={p.bahasa}
             aria-current={p.bahasa === bahasa ? "page" : undefined}
+            data-ganti-bahasa={p.bahasa === bahasa ? undefined : alamat[p.bahasa]}
             className="text-redup hover:text-teks aria-[current]:text-teks decoration-pulpen inline-flex h-10 items-center px-1.5 decoration-2 underline-offset-[6px] transition-colors aria-[current]:underline"
           >
             {p.kode}
@@ -105,8 +106,8 @@ export function Navigasi({ isi }: { isi: Isi }) {
   );
 }
 
-// Tab indeks mendatar di tepi kanan jilid (pratinjau 11 Des A-binder; keluhan Dary "pin kata-kata vertikal jadi
-// jelek"). Tulisan tegak diganti tulisan mendatar di tab lebar yang bertumpuk sedikit, seperti pembatas ordner. Tab bab
+// Tab indeks mendatar di tepi kanan jilid (pratinjau 11 Des A-binder; revisi: tulisan tegak di pin sulit dibaca).
+// Tulisan tegak diganti tulisan mendatar di tab lebar yang bertumpuk sedikit, seperti pembatas ordner. Tab bab
 // yang sedang dibaca (aria-current dari komponen Tumpukan) menonjol paling jauh dan berwarna tinta penuh.
 export function Bendera({ isi }: { isi: Isi }) {
   return (

@@ -35,9 +35,10 @@ npm run build    # hasil statis di folder out/
 | `app/(id)/layout.tsx`, `app/(en)/en/layout.tsx` | Root layout tiap bahasa: `<html lang>`, metadata (termasuk hreflang), dan gambar pratinjau tautan di folder yang sama. Folder berkurung (route group) tidak mengubah alamat. |
 | `app/(id)/page.tsx`, `app/(en)/en/page.tsx` | Halaman tiap bahasa; keduanya memakai `components/Beranda.tsx` yang menyusun semua lembar sesuai urutan brief mentor. |
 | `components/Kerangka.tsx` | Yang sama untuk kedua bahasa: huruf (next/font), metadata per bahasa, dan skrip tema yang jalan sebelum halaman tampil. |
+| `app/robots.ts`, `app/sitemap.ts` | `robots.txt` dan `sitemap.xml` (14 Des 2026): kedua versi bahasa beserta pasangan hreflang-nya. Alamat situs diambil dari `situs` di `data/isi.ts`, sumber yang sama dengan metadata. |
 | `app/global-not-found.tsx` | Halaman 404 dua bahasa (dua root layout tidak punya satu layout bersama untuk 404; diaktifkan `experimental.globalNotFound`). |
 | `app/globals.css` | Warna terang dan gelap sebagai variabel CSS (dipakai Tailwind lewat `@theme inline`) dan benda buku catatan: lembar, selotip, polaroid, sketsa, catatan tempel, post-it. |
-| `components/*.tsx` | Satu komponen per bagian. Yang berjalan di browser (`"use client"`) hanya `TemaToggle` (ganti tema), `FotoDiri` (polaroid dibalik), `SalinEmail` (salin email), `KontrolGeser` (tombol bab Perjalanan), dan `Tumpukan` (ukur tinggi lembar dan tandai bab di menu); mereka hanya menerima teks yang ditampilkan lewat props, jadi kamus bahasa tidak ikut terkirim ke browser. |
+| `components/*.tsx` | Satu komponen per bagian. Yang berjalan di browser (`"use client"`) hanya `TemaToggle` (ganti tema), `FotoDiri` (polaroid dibalik), `SalinEmail` (salin email), `KontrolGeser` (tombol bab Perjalanan), dan `Tumpukan` (ukur tinggi lembar, tandai bab di menu, dan beri tombol bahasa #bagian yang sedang dibaca); mereka hanya menerima teks yang ditampilkan lewat props, jadi kamus bahasa tidak ikut terkirim ke browser. |
 | `.github/workflows/deploy.yml` | Build otomatis dan terbit ke GitHub Pages setiap push ke branch `site`. |
 
 Keputusan teknis singkat:
@@ -47,7 +48,9 @@ Keputusan teknis singkat:
 - **Dua bahasa** (14 Des 2026): Indonesia tetap di alamat utama, Inggris di `/en/`, masing-masing dengan root layout
   sendiri supaya `<html lang>` benar sejak HTML pertama. Tombol ID / EN memakai `<a>` biasa, bukan `next/link`:
   pindah root layout selalu memuat ulang halaman, dan prefetch `next/link` meminta berkas yang tidak ada di ekspor
-  statis untuk route group (dua galat 404 di konsol per kunjungan, temuan uji 14 Des).
+  statis untuk route group (dua galat 404 di konsol per kunjungan, temuan uji 14 Des). Sejak 14 Des sore (pilihan
+  Dary) tombol bahasa membawa bagian yang sedang dibaca, misalnya `/en/#proyek`: `Tumpukan` memperbarui `href`-nya
+  saat bagian berganti, jadi klik biasa, klik tengah, dan salin tautan sama-sama membawa bagian itu.
 - **Lembar bertumpuk**: tiap lembar `position: sticky` dengan `top: min(0px, 100svh - tinggi lembar)`, jadi lembar
   menempel tepat saat ujung bawahnya sampai di bawah layar, lalu lembar berikutnya naik menutupinya. Tinggi lembar
   diukur `Tumpukan` lewat `ResizeObserver`. Tanpa JavaScript, atau bila pengguna memilih gerak dikurangi, halaman

@@ -114,10 +114,11 @@ body {
   color: var(--teks);
 }
 
-/* Lebar jilid (pratinjau 11 Des A-binder). Pratinjau 10 Des melebarkan lembar sampai 90rem (keluhan Dary "terlalu
-   sempit ke tengah"). Mulai titik henti lebar, tab indeks mendatar butuh sekitar 7rem di kanan, jadi wadah dibuat
-   tidak simetris: 1,5rem di kiri, 7,25rem di kanan. Bilah atas memakai kelas yang sama supaya logo dan tombol tema
-   sejajar dengan tepi jilid. Sengaja di luar layer supaya padding ini menang atas utilitas px-* di titik henti lebar. */
+/* Lebar jilid (pratinjau 11 Des A-binder). Pratinjau 10 Des melebarkan lembar sampai 90rem (revisi: lembar
+   terasa terlalu sempit di tengah). Mulai titik henti lebar, tab indeks mendatar butuh sekitar 7rem di kanan, jadi
+   wadah dibuat tidak simetris: 1,5rem di kiri, 7,25rem di kanan. Bilah atas memakai kelas yang sama supaya logo dan
+   tombol tema sejajar dengan tepi jilid. Sengaja di luar layer supaya padding ini menang atas utilitas px-* di titik
+   henti lebar. */
 .lebar-jilid {
   max-width: 90rem;
 }
@@ -402,7 +403,7 @@ body {
     0 18px 36px -18px rgb(40 30 20 / 0.4);
 }
 
-/* Kartu indeks untuk pelajaran dari kegagalan. 11 Des (keluhan lama Dary "post-it terlalu biasa", kritik P9): post-it
+/* Kartu indeks untuk pelajaran dari kegagalan. 11 Des (revisi: post-it terasa terlalu biasa, kritik P9): post-it
    kuning diganti kartu putih yang diselipkan di ordner, bergaris merah di bawah judulnya seperti kartu indeks. */
 .catatan-tempel {
   background: var(--kartu);
@@ -432,7 +433,7 @@ body {
 }
 
 /* Tab indeks di tepi kanan jilid (katalog CY-04). Pratinjau 11 Des A-binder: tulisan tegak diganti tulisan mendatar
-   (keluhan Dary "kata-kata vertikal jadi jelek"), tab lebar bertumpuk sedikit seperti pembatas ordner, satu keluarga
+   (revisi: tulisan tegak sulit dibaca), tab lebar bertumpuk sedikit seperti pembatas ordner, satu keluarga
    warna tinta. Pangkal tab terselip 0,6rem di bawah tepi sampul supaya terlihat menempel, bukan melayang. Posisi kiri
    wadah = tepi kanan jilid: tengah layar + setengah lebar wadah (.lebar-jilid, maks 97rem) - ruang kanan 7,25rem. */
 .tab-wadah {
