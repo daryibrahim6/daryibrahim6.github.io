@@ -42,8 +42,8 @@ export const perjalanan: Minggu[] = [
     bulan: 7,
     tanggal: { id: "13-17 Jul", en: "Jul 13-17" },
     pesan: {
-      id: "verifikasi email, tampilan autentikasi baru, nama produk menjadi KonsulExpert, pipeline CI pertama",
-      en: "email verification, new sign-in screens, the product renamed to KonsulExpert, first CI pipeline",
+      id: "verifikasi email, tampilan autentikasi baru, pipeline CI pertama",
+      en: "email verification, new sign-in screens, first CI pipeline",
     },
   },
   {

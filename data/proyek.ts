@@ -27,11 +27,13 @@ export type Proyek = {
 
 export const proyek: Record<Bahasa, Proyek> = {
   id: {
-    nama: "KonsulExpert",
+    nama: "marketplace konsultasi online",
     // 11 Des (izin mentor menyebut nama "sewajarnya"): disebut sebagai produk perusahaan yang ikut dikembangkan, bukan
     // produk milik sendiri; tanpa alamat server, data asli, kode sumber, atau detail keamanan.
+    // 14 Des (pilihan Dary): nama dan logo produk tidak ditampilkan karena brand belum final. Judul memakai jenis
+    // produknya, dan logo di foto layar ditutup warna latar.
     ringkas:
-      "Marketplace konsultasi online yang dikembangkan tim PT BeOne Optima Solusi, dan saya ikut membangunnya selama magang. Klien mencari ahli, memilih jadwal, membayar, lalu bertemu lewat video call.",
+      "Dikembangkan tim PT BeOne Optima Solusi, dan saya ikut membangunnya selama magang. Klien mencari ahli, memilih jadwal, membayar, lalu bertemu lewat video call.",
     masalah: [
       {
         siapa: "Klien",
@@ -73,21 +75,21 @@ export const proyek: Record<Bahasa, Proyek> = {
     foto: [
       {
         src: "/proyek/beranda",
-        alt: "Beranda KonsulExpert: judul Setiap masalah punya ahlinya, tombol Cari konsultan, dan kartu contoh konsultan dengan harga mulai Rp 250.000.",
+        alt: "Beranda aplikasi: judul Setiap masalah punya ahlinya, tombol Cari konsultan, dan kartu contoh konsultan dengan harga mulai Rp 250.000.",
         ket: "beranda publik",
       },
       {
         src: "/proyek/dashboard-klien",
-        alt: "Dashboard klien KonsulExpert: sapaan Selamat sore, Budi, pengingat pembayaran yang belum selesai, dan ringkasan booking, konsultasi selesai, tugas, serta saldo dompet.",
+        alt: "Dashboard klien: sapaan Selamat sore, Budi, pengingat pembayaran yang belum selesai, dan ringkasan booking, konsultasi selesai, tugas, serta saldo dompet.",
         ket: "dashboard klien",
       },
     ],
     alur: ["Cari konsultan", "Pilih paket dan jadwal", "Bayar", "Sesi video", "Laporan dan ulasan"],
   },
   en: {
-    nama: "KonsulExpert",
+    nama: "an online consultation marketplace",
     ringkas:
-      "An online consultation marketplace developed by the PT BeOne Optima Solusi team. I worked on it during my internship. Clients find an expert, choose a schedule, pay, and then meet over a video call.",
+      "Developed by the PT BeOne Optima Solusi team. I worked on it during my internship. Clients find an expert, choose a schedule, pay, and then meet over a video call.",
     masalah: [
       {
         siapa: "Client",
@@ -129,12 +131,12 @@ export const proyek: Record<Bahasa, Proyek> = {
     foto: [
       {
         src: "/proyek/beranda",
-        alt: "KonsulExpert home page in Indonesian: the headline Setiap masalah punya ahlinya (every problem has its expert), a Cari konsultan (find a consultant) button, and sample consultant cards with prices from Rp 250,000.",
+        alt: "Home page of the app, in Indonesian: the headline Setiap masalah punya ahlinya (every problem has its expert), a Cari konsultan (find a consultant) button, and sample consultant cards with prices from Rp 250,000.",
         ket: "public home page",
       },
       {
         src: "/proyek/dashboard-klien",
-        alt: "KonsulExpert client dashboard in Indonesian: the greeting Selamat sore, Budi (good afternoon, Budi), a reminder about an unfinished payment, and a summary of bookings, finished consultations, tasks, and wallet balance.",
+        alt: "Client dashboard, in Indonesian: the greeting Selamat sore, Budi (good afternoon, Budi), a reminder about an unfinished payment, and a summary of bookings, finished consultations, tasks, and wallet balance.",
         ket: "client dashboard",
       },
     ],
