@@ -22,8 +22,9 @@ const isiBab: IsiBab[] = [
     ke: 1,
     bulan: 7,
     judul: { id: "Mengenal medan", en: "Getting to know the project" },
+    // 14 Des sore (pilihan Dary): "dari awal" dibuang, sama dengan catatan minggu 1-4 di perjalanan.ts dan versi Inggris.
     tantangan: {
-      id: "Memahami blueprint dan aturan proyek, lalu membangun kerangka dashboard, booking, dan jadwal konsultan dari awal.",
+      id: "Memahami blueprint dan aturan proyek, lalu membangun kerangka dashboard, booking, dan jadwal konsultan.",
       en: "Understanding the blueprint and project rules, then building the first version of the dashboard, booking, and consultant schedule.",
     },
     keputusan: {
