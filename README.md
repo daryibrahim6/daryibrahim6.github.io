@@ -88,6 +88,7 @@ Commit memakai email portfolio (`git config user.email` di repo ini), bukan emai
 1. Foto diri: SUDAH (8 Des; diganti 13 Des ke foto yang matanya menatap kamera: `public/foto-diri.webp` 512x640,
    `foto-diri-800.webp`, `foto-diri-1000.webp`, `foto-bulat.webp`, dan gambar pratinjau tautan; sejak 14 Des gambar
    pratinjau ada per bahasa: `app/(id)/opengraph-image.png` dan `app/(en)/en/opengraph-image.png`, plus
-   `twitter-image.png` di folder yang sama).
+   `twitter-image.png` di folder yang sama; diambil ulang 14 Des 13.08 sesudah baris angka hero dan nama kampus di
+   kalimat pembuka dihapus, pilihan Dary).
 2. Minggu 24 di `data/perjalanan.ts`: perbarui ringkasannya bila ada pekerjaan baru sampai 12 Des.
 3. Cek Lighthouse (Performance dan Accessibility minimal 80) di halaman yang sudah online.

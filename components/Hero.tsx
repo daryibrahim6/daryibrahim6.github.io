@@ -1,5 +1,4 @@
 import type { Isi } from "@/data/isi";
-import { perjalanan } from "@/data/perjalanan";
 import { FotoDiri } from "./FotoDiri";
 
 // Kalimat pembuka dengan satu potongan yang diberi stabilo (profil.sorot).
@@ -19,20 +18,20 @@ function KalimatSatu({ profil }: { profil: Isi["profil"] }) {
 // bidang besar di kolom kanan setinggi blok nama, dan nama melintas menimpa tepi kiri foto (ciri jeremiebouchard.com:
 // nama di atas video). Huruf nama diberi garis tepi warna kertas (.nama-tempel) supaya tetap terbaca di atas foto.
 // Nama tidak bisa diklik (pointer-events-none) supaya polaroid di bawahnya tetap bisa dibalik. Di HP foto turun ke
-// bawah nama (di bawah 1024px sejak jilid binder 11 Des: di tablet 768 kolom teks tinggal 100px). Catatan angka dibesarkan jadi tiga angka tulisan tangan (kritik B4).
-// 11 Des siang (kritik P10): di laptop berlayar pendek ukuran nama mengikuti tinggi layar (#hero-judul, .hero-bawah,
-// .hero-aksi di globals.css) supaya tombol "Lihat proyeknya" masuk layar pertama.
+// bawah nama (di bawah 1024px sejak jilid binder 11 Des: di tablet 768 kolom teks tinggal 100px).
+// 14 Des (pilihan Dary, portfolio dijadikan portfolio utama): baris angka magang (minggu, aplikasi, peran) dihapus dari
+// hero supaya layar pertama tentang Dary, bukan tentang magang; angka itu tetap ada di bagian Proyek dan Perjalanan.
+// Blok peran, kalimat, dan tombol ikut pindah dari lg:self-end ke lg:self-start: tanpa baris angka blok itu memendek
+// sekitar 90px dan, bila tetap menempel ke dasar foto, terpisah celah lebar dari nama (cek gambar 1440x900 14 Des).
+// Baris grid dibuat auto lalu 1fr supaya kelebihan tinggi foto (membentang dua baris) masuk ke baris kedua saja dan
+// baris nama tetap setinggi nama.
+// 11 Des siang (kritik P10): di laptop berlayar pendek ukuran nama mengikuti tinggi layar (#hero-judul dan .hero-bawah
+// di globals.css) supaya tombol "Lihat proyeknya" masuk layar pertama.
 export function Hero({ isi }: { isi: Isi }) {
   const { profil, ui } = isi;
-  // Catatan pulpen di pinggir halaman: hal yang dikerjakan, bukan jumlah commit atau nomor versi (9 Des 2026).
-  const catatan = [
-    { nilai: String(perjalanan.length), label: ui.hero.catatan.minggu },
-    { nilai: "1", label: ui.hero.catatan.aplikasi },
-    { nilai: "3", label: ui.hero.catatan.peran },
-  ];
   return (
     <section aria-labelledby="hero-judul" className="lembar overflow-hidden px-5 pt-10 pb-14 sm:px-10 sm:pt-14 sm:pb-16">
-      <div className="mx-auto grid max-w-[80rem] lg:grid-cols-[minmax(0,1fr)_minmax(16rem,29rem)] lg:gap-x-10 xl:gap-x-14">
+      <div className="mx-auto grid max-w-[80rem] lg:grid-cols-[minmax(0,1fr)_minmax(16rem,29rem)] lg:grid-rows-[auto_1fr] lg:gap-x-10 xl:gap-x-14">
         <h1
           id="hero-judul"
           className="nama-tempel pointer-events-none relative z-20 text-[clamp(3.6rem,12vw,12rem)] leading-[0.86] font-extrabold tracking-[-0.045em] lg:col-start-1 lg:row-start-1 lg:mr-[-9rem] lg:self-start lg:pt-2 xl:mr-[-12rem]"
@@ -52,7 +51,7 @@ export function Hero({ isi }: { isi: Isi }) {
           kelas="polaroid-besar z-10 mt-3 ml-auto mr-1 w-60 sm:w-80 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-2 lg:mr-0 lg:w-full lg:self-start"
         />
 
-        <div className="hero-bawah mt-10 lg:col-start-1 lg:row-start-2 lg:mt-12 lg:self-end">
+        <div className="hero-bawah mt-10 lg:col-start-1 lg:row-start-2 lg:mt-12 lg:self-start">
           <p className="max-w-xl text-lg font-semibold sm:text-xl">
             {profil.peran}
             <span className="text-redup font-normal">, {ui.hero.magangDi} {profil.perusahaan}</span>
@@ -60,7 +59,7 @@ export function Hero({ isi }: { isi: Isi }) {
           <p className="text-redup mt-4 max-w-xl text-lg leading-relaxed sm:text-xl">
             <KalimatSatu profil={profil} />
           </p>
-          <div className="hero-aksi mt-8 flex flex-wrap items-end gap-x-10 gap-y-8">
+          <div className="mt-8">
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href="#proyek"
@@ -73,16 +72,6 @@ export function Hero({ isi }: { isi: Isi }) {
                 {ui.hero.hubungi}
               </a>
             </div>
-
-            <dl className="flex gap-6">
-              {catatan.map((c) => (
-                // dt harus sebelum dd di HTML; angka tampil di atas lewat order.
-                <div key={c.label} className="flex flex-col">
-                  <dt className="tangan order-2 text-[0.95rem] leading-tight">{c.label}</dt>
-                  <dd className="tangan order-1 text-5xl leading-none font-bold">{c.nilai}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </div>
       </div>
