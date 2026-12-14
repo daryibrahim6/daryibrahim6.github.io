@@ -895,8 +895,9 @@ body {
 }
 
 /* Layar pertama di laptop (kritik P10 dan sisir pola 11 Des): di 1280x800, 1366x768, dan 1440x900 tombol "Lihat
-   proyeknya" atau angka hero jatuh di bawah layar pertama. Di layar 1024px ke atas yang tingginya 960px atau kurang,
-   nama paling besar 14% tinggi layar dan jarak di bawahnya dirapatkan. Layar tinggi seperti 1920x1080 tidak berubah. */
+   proyeknya" jatuh di bawah layar pertama. Di layar 1024px ke atas yang tingginya 960px atau kurang, nama paling
+   besar 14% tinggi layar dan jarak di bawahnya dirapatkan. Layar tinggi seperti 1920x1080 tidak berubah. (Baris angka
+   hero dihapus 14 Des atas pilihan Dary; aturan row-gap dan kelas .hero-aksi ikut dibuang.) */
 @media (min-width: 64rem) and (max-height: 60rem) {
   #hero-judul {
     font-size: clamp(3.6rem, min(12vw, 14svh), 12rem);
@@ -905,13 +906,9 @@ body {
   .hero-bawah {
     margin-top: 2rem;
   }
-
-  .hero-aksi {
-    row-gap: 1.25rem;
-  }
 }
 
-/* Layar setinggi 800px ke bawah (1280x800, 1366x768): 13% tinggi layar, supaya angka hero juga masuk di 1280x800. */
+/* Layar setinggi 800px ke bawah (1280x800, 1366x768): 13% tinggi layar, supaya tombol hero tetap lega di 1280x800. */
 @media (min-width: 64rem) and (max-height: 50rem) {
   #hero-judul {
     font-size: clamp(3.6rem, min(12vw, 13svh), 12rem);

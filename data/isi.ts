@@ -29,7 +29,6 @@ const uiId = {
     magangDi: "magang di",
     lihatProyek: "Lihat proyeknya",
     hubungi: "Hubungi saya",
-    catatan: { minggu: "minggu magang", aplikasi: "aplikasi konsultasi", peran: "peran pengguna" },
   },
   foto: { alt: (nama: string) => `Foto ${nama}`, balik: "balik", balikSr: " foto", tanda: "Dary, 2026" },
   tentang: {
@@ -112,7 +111,6 @@ const uiEn: TeksUi = {
     magangDi: "interned at",
     lihatProyek: "See the project",
     hubungi: "Contact me",
-    catatan: { minggu: "weeks of internship", aplikasi: "consultation app", peran: "user roles" },
   },
   foto: { alt: (nama: string) => `Photo of ${nama}`, balik: "flip", balikSr: " photo", tanda: "Dary, 2026" },
   tentang: {
