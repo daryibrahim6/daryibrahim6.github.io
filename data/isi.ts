@@ -52,7 +52,7 @@ const uiId = {
     samping: "Alat dan hasil",
     alur: "Alur utama klien",
     ketSketsa: "sketsa alur klien, digambar ulang sendiri",
-    ketFoto: "Foto layar dari server uji lokal. Semua nama, jadwal, dan angka di dalamnya adalah data uji fiktif.",
+    ketFoto: "Foto layar dari server uji lokal. Semua nama, jadwal, dan angka di dalamnya adalah data uji fiktif. Nama dan logo produk tidak ditampilkan karena belum final.",
   },
   perjalanan: {
     judul: "Perjalanan magang",
@@ -90,7 +90,7 @@ const uiId = {
     ajakan: "Terbuka untuk pekerjaan fullstack web. Paling cepat lewat email.",
     tabBaru: " (buka di tab baru)",
     salin: { biasa: "Salin email", ok: "Tersalin", gagal: "Gagal, salin manual", srOk: "Email tersalin", srGagal: "Gagal menyalin email" },
-    kaki: "Dibuat dengan Next.js dan Tailwind CSS, di-deploy ke GitHub Pages lewat GitHub Actions. Huruf Plus Jakarta Sans dan Kalam (SIL Open Font License). Foto layar KonsulExpert memakai data uji fiktif; tidak memuat data asli, kode sumber, atau kredensial kantor.",
+    kaki: "Dibuat dengan Next.js dan Tailwind CSS, di-deploy ke GitHub Pages lewat GitHub Actions. Huruf Plus Jakarta Sans dan Kalam (SIL Open Font License). Foto layar aplikasi memakai data uji fiktif; tidak memuat data asli, kode sumber, atau kredensial kantor.",
   },
 };
 
@@ -136,7 +136,7 @@ const uiEn: TeksUi = {
     alur: "Main client flow",
     ketSketsa: "client flow sketch, redrawn by me",
     ketFoto:
-      "Screenshots from a local test server. The app is in Indonesian, and every name, schedule, and number in them is fictional test data.",
+      "Screenshots from a local test server. The app is in Indonesian, and every name, schedule, and number in them is fictional test data. The product name and logo are hidden because they are not final yet.",
   },
   perjalanan: {
     judul: "Internship journey",
@@ -174,7 +174,7 @@ const uiEn: TeksUi = {
     ajakan: "Open to fullstack web work. Email is the quickest way to reach me.",
     tabBaru: " (opens in a new tab)",
     salin: { biasa: "Copy email", ok: "Copied", gagal: "Failed, copy it manually", srOk: "Email copied", srGagal: "Could not copy the email" },
-    kaki: "Built with Next.js and Tailwind CSS, deployed to GitHub Pages with GitHub Actions. Fonts: Plus Jakarta Sans and Kalam (SIL Open Font License). The KonsulExpert screenshots use fictional test data and contain no real data, source code, or company credentials.",
+    kaki: "Built with Next.js and Tailwind CSS, deployed to GitHub Pages with GitHub Actions. Fonts: Plus Jakarta Sans and Kalam (SIL Open Font License). The app screenshots use fictional test data and contain no real data, source code, or company credentials.",
   },
 };
 

@@ -30,7 +30,7 @@ npm run build    # hasil statis di folder out/
 | `data/profil.ts` | Nama, foto, kontak (sama di kedua bahasa), lalu per bahasa: peran, kalimat satu baris, kalimat sikap, tulisan di balik polaroid, dan bagian Tentang saya. Semua teks pribadi di sini. |
 | `data/perjalanan.ts` | 24 minggu magang: ringkasan per minggu dan pelajaran dari kegagalan, teks Indonesia dan Inggris berdampingan. |
 | `data/bab.ts` | 6 bab perjalanan (satu bab satu bulan): tantangan, keputusan, hasil, diringkas dari minggu-minggu di `perjalanan.ts`, dua bahasa berdampingan. |
-| `data/proyek.ts` | Proyek KonsulExpert per bahasa: masalah per peran pengguna, peran saya, alat, cara kerja, hasil, dan langkah sketsa alur. |
+| `data/proyek.ts` | Proyek magang per bahasa (nama dan logo produk tidak ditampilkan karena brand belum final, pilihan Dary 14 Des): masalah per peran pengguna, peran saya, alat, cara kerja, hasil, dan langkah sketsa alur. |
 | `data/skill.ts` | Skill per kelompok per bahasa: sebelum (portfolio Februari 2026), sesudah magang, dan yang tetap. |
 | `app/(id)/layout.tsx`, `app/(en)/en/layout.tsx` | Root layout tiap bahasa: `<html lang>`, metadata (termasuk hreflang), dan gambar pratinjau tautan di folder yang sama. Folder berkurung (route group) tidak mengubah alamat. |
 | `app/(id)/page.tsx`, `app/(en)/en/page.tsx` | Halaman tiap bahasa; keduanya memakai `components/Beranda.tsx` yang menyusun semua lembar sesuai urutan brief mentor. |
