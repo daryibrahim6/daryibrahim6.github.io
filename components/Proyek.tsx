@@ -11,7 +11,7 @@ export function Proyek({ isi }: { isi: Isi }) {
       <FotoLayar isi={isi} />
       <Sketsa isi={isi} />
 
-      {/* 11 Des (keluhan lama Dary "kanan kosong", kritik P3): di 1280px ke atas catatan dibagi dua kolom. Kiri:
+      {/* 11 Des (revisi: sisi kanan terasa kosong, kritik P3): di 1280px ke atas catatan dibagi dua kolom. Kiri:
           masalah, peran, cara kerja. Kanan: alat dan hasil di kartu bergaris tepi (tidak menempel saat digulir, karena
           lembarnya sendiri sudah menempel).
           Di bawah 1280px kolom kanan turun ke bawah dengan urutan brief mentor tetap (alat sebelum hasil). */}

@@ -23,7 +23,8 @@ export type TeksProfil = {
   peran: string;
   peranMagang: string;
   // Kalimat besar di pembuka "Tentang saya". 14 Des (pilihan Dary): "Belum dites, belum selesai." diganti kalimat diri
-  // pilihan Dary, karena testing bukan identitas utamanya.
+  // pilihan Dary, karena testing bukan identitas utamanya. 14 Des sore (pilihan Dary): "basis data" jadi "database",
+  // sama dengan bagian lain halaman.
   sikap: string;
   // Tulisan di balik polaroid (easter egg: foto bisa dibalik). Ide "hari pertama lawan hari terakhir" dari brief mentor.
   balikFoto: string[];
@@ -42,7 +43,7 @@ export const teksProfil: Record<Bahasa, TeksProfil> = {
   id: {
     peran: "Fullstack Developer",
     peranMagang: "Fullstack Developer Intern",
-    sikap: "Saya membuat aplikasi web dari basis data sampai tampilan.",
+    sikap: "Saya membuat aplikasi web dari database sampai tampilan.",
     balikFoto: ["1 Juli 2026: hari pertama.", "12 Desember 2026: hari terakhir.", "Di antaranya: 6 bab di bawah."],
     kalimatSatu: "Mahasiswa Sistem Informasi yang senang belajar hal baru.",
     sorot: "senang belajar hal baru",
@@ -78,19 +79,19 @@ export const tentang: Record<Bahasa, Tentang> = {
   id: {
     latar: [
       "Mahasiswa D4 Sistem Informasi Kota Cerdas di Politeknik Negeri Indramayu sejak 2023.",
-      "Sebelum magang, lebih banyak di sisi tampilan: membangun web dengan React dan Next.js, memimpin tim kecil untuk DonorDermayu (sistem alur kerja donor darah PMI Indramayu), dan mencoba computer vision (deteksi helm dengan YOLOv8).",
+      "Sebelum magang, lebih banyak di sisi tampilan: membangun web dengan React dan Next.js, memimpin tim kecil di DonorDermayu (proyek mata kuliah: sistem alur kerja donor darah), dan mencoba computer vision (deteksi helm dengan YOLOv8).",
     ],
     kenapaProgramming:
-      "Saya memilih programming karena senang memecahkan masalah. Masalah yang rumit saya urai jadi langkah-langkah kecil; rasanya seperti teka-teki, bedanya jawabannya bisa langsung dipakai orang.",
+      "Saya memilih programming karena senang memecahkan masalah. Masalah yang rumit saya urai jadi langkah-langkah kecil, lalu hasilnya bisa langsung dipakai orang.",
     minat: ["Sistem web yang dipakai banyak orang", "Belajar teknologi baru", "Keamanan aplikasi", "Aksesibilitas"],
   },
   en: {
     latar: [
       "Smart City Information Systems student (D4, applied bachelor's degree) at Politeknik Negeri Indramayu since 2023.",
-      "Before the internship I worked mostly on the front end: building websites with React and Next.js, leading a small team on DonorDermayu (a blood donation workflow system for PMI Indramayu), and trying computer vision (helmet detection with YOLOv8).",
+      "Before the internship I worked mostly on the front end: building websites with React and Next.js, leading a small team on DonorDermayu (a course project: a blood donation workflow system), and trying computer vision (helmet detection with YOLOv8).",
     ],
     kenapaProgramming:
-      "I chose programming because I like solving problems. I break a hard problem into small steps. It feels like a puzzle, except people can use the answer right away.",
+      "I chose programming because I like solving problems. I break a hard problem into small steps, and people can use the result right away.",
     minat: ["Web systems used by many people", "Learning new technology", "Application security", "Accessibility"],
   },
 };

@@ -9,7 +9,9 @@ import { skill } from "./skill";
 // (FotoDiri, KontrolGeser, SalinEmail, TemaToggle) hanya menerima teks yang ia tampilkan lewat props.
 export type Bahasa = "id" | "en";
 
-// Alamat tiap versi. trailingSlash di next.config.ts membuat /en disajikan sebagai /en/.
+// Alamat situs dan alamat tiap versi. trailingSlash di next.config.ts membuat /en disajikan sebagai /en/. `situs` dipakai
+// metadata (components/Kerangka.tsx), robots (app/robots.ts), dan sitemap (app/sitemap.ts), jadi cukup ditulis di sini.
+export const situs = "https://daryibrahim6.github.io";
 export const alamat: Record<Bahasa, string> = { id: "/", en: "/en/" };
 
 // Teks antarmuka (label, tombol, aria) per bahasa. Teks isi (profil, proyek, skill, perjalanan) ada di berkas data

@@ -12,8 +12,9 @@ import { ambilIsi, type Bahasa } from "@/data/isi";
 // Satu halaman, urutan sesuai brief mentor: Hero, Tentang saya, Proyek magang, Perjalanan, Skill, Kontak.
 // Setiap bagian adalah selembar kertas; saat digulir, lembar berikutnya naik menutupi lembar sebelumnya.
 // Lembar terakhir (Kontak) adalah sampul belakang. Tab indeks di tepi kanan menjadi menu di layar lebar.
-// Pratinjau 10 Des: lembar dilebarkan (keluhan Dary "terlalu sempit ke tengah").
-// Pratinjau 11 Des A-binder (pilihan Dary "ring binder di kiri"; keluhan "kita kayak card biasa, referensi kayak buku"):
+// Pratinjau 10 Des: lembar dilebarkan (revisi: lembar terasa terlalu sempit di tengah).
+// Pratinjau 11 Des A-binder (pilihan Dary "ring binder di kiri"; revisi: tampilan terasa seperti kartu biasa,
+// referensinya seperti buku):
 // semua lembar dijilid dalam satu ordner. Sampul karton biru terlihat di tepi kanan dan bawah, tiga cincin logam di
 // kiri tetap di layar saat lembar digulir di bawahnya, tab indeks keluar dari tepi kanan. Lebar diatur .lebar-jilid.
 // 14 Des: halaman yang sama dipakai versi Indonesia (app/(id)/page.tsx) dan Inggris (app/(en)/en/page.tsx).

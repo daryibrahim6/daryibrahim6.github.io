@@ -11,7 +11,7 @@ export function Tentang({ isi }: { isi: Isi }) {
       <p className="tangan mt-3 text-xl">{ui.tentang.bawahSikap}</p>
 
       {/* Laptop: catatan di kiri, kartu ringkas bertempel selotip di kanan supaya lembar tidak kosong di sisi kanan
-          (keluhan Dary 9 Des, "kanan kosong"). HP: kartu turun ke bawah catatan. Isi teks tidak berubah. */}
+          (revisi 9 Des: sisi kanan terasa kosong). HP: kartu turun ke bawah catatan. Isi teks tidak berubah. */}
       <div className="mt-14 grid gap-12 leading-relaxed lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start xl:grid-cols-[minmax(0,1fr)_22rem] xl:gap-16">
         <div className="space-y-8">
           <Baris label={ui.tentang.latar}>

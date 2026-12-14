@@ -5,7 +5,7 @@ import type { Bahasa } from "./isi";
 // - `sesudah`: dari pekerjaan nyata selama magang.
 // - `tetap`: skill yang ada di kedua masa, ditulis sekali di atas kedua kolom.
 // 14 Des 2026 (pilihan Dary "testing disebut sekali saja"): testing hanya di baris Pengujian kelompok Kualitas.
-// 14 Des 2026 (Dary: menyebut merek AI terasa lebay; "ikut lu aja"): baris alat kerja ditulis tanpa merek.
+// 14 Des 2026 (pilihan Dary): baris alat kerja ditulis tanpa merek.
 
 export type KelompokSkill = { nama: string; tetap?: string; sebelum: string[]; sesudah: string[] };
 

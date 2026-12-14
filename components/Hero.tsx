@@ -14,7 +14,7 @@ function KalimatSatu({ profil }: { profil: Isi["profil"] }) {
   );
 }
 
-// Lembar pertama. Pratinjau 10 Des (katalog JB-02, keluhan Dary "fotonya kecil bgt, kanan serasa kosong"): foto menjadi
+// Lembar pertama. Pratinjau 10 Des (katalog JB-02, revisi: foto terlalu kecil, sisi kanan terasa kosong): foto menjadi
 // bidang besar di kolom kanan setinggi blok nama, dan nama melintas menimpa tepi kiri foto (ciri jeremiebouchard.com:
 // nama di atas video). Huruf nama diberi garis tepi warna kertas (.nama-tempel) supaya tetap terbaca di atas foto.
 // Nama tidak bisa diklik (pointer-events-none) supaya polaroid di bawahnya tetap bisa dibalik. Di HP foto turun ke

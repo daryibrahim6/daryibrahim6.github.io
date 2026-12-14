@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Kalam, Plus_Jakarta_Sans } from "next/font/google";
-import type { Bahasa } from "@/data/isi";
+import { situs, type Bahasa } from "@/data/isi";
 
 // Bagian yang sama untuk kedua root layout (app/(id)/layout.tsx dan app/(en)/en/layout.tsx) dan halaman 404
 // (app/global-not-found.tsx). Sejak 14 Des 2026 tiap bahasa punya root layout sendiri supaya <html lang> benar sejak
@@ -13,8 +13,6 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakart
 const kalam = Kalam({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-kalam", display: "swap" });
 
 export const kelasHuruf = `${jakarta.variable} ${kalam.variable}`;
-
-const situs = "https://daryibrahim6.github.io";
 
 const teksMeta: Record<Bahasa, { description: string; ogDescription: string; locale: string }> = {
   id: {
